@@ -1,0 +1,1098 @@
+<!doctype html>
+<html dir="rtl" lang="ar">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#0d1420">
+<title>بي جوري — نسخة تجريبية للتصميم</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Kufi+Arabic:wght@400;600;700&family=Noto+Sans+Arabic:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+
+
+
+
+
+*{box-sizing:border-box;-webkit-font-smoothing:antialiased}
+html,body{margin:0;padding:0;background:#06090f}
+body{direction:rtl;font-family:'Noto Sans Arabic','SansAr',sans-serif;color:#f6f1e6}
+.screen{position:relative;width:390px;height:844px;overflow:hidden;
+  background:
+    radial-gradient(120% 70% at 108% -6%, rgba(240,198,90,.20), transparent 58%),
+    radial-gradient(90% 55% at -10% 104%, rgba(240,198,90,.10), transparent 60%),
+    linear-gradient(168deg,#121d2f 0%,#0d1420 46%,#080d15 100%);
+}
+.orb{position:absolute;border-radius:50%;filter:blur(46px);pointer-events:none}
+.orb1{width:300px;height:300px;top:-96px;left:-64px;background:radial-gradient(circle,rgba(240,198,90,.46),rgba(240,198,90,0) 70%)}
+.orb2{width:240px;height:240px;bottom:-70px;right:-60px;background:radial-gradient(circle,rgba(120,160,255,.16),rgba(120,160,255,0) 70%)}
+.orb3{width:220px;height:220px;top:42%;right:-96px;background:radial-gradient(circle,rgba(240,198,90,.18),rgba(240,198,90,0) 70%)}
+.screen::after{content:"";position:absolute;top:0;left:0;right:0;height:1px;z-index:9;background:linear-gradient(90deg,transparent,rgba(255,231,174,.55),transparent)}
+.veil{position:absolute;inset:0;background:radial-gradient(125% 95% at 50% 38%,transparent 45%,rgba(0,0,0,.30));pointer-events:none}
+
+/* status bar */
+.sbar{position:relative;z-index:5;height:54px;display:flex;align-items:center;justify-content:space-between;padding:0 28px 0 24px;font-family:'Noto Kufi Arabic','Kufi';font-weight:600;font-size:14px;color:rgba(255,255,255,.92)}
+.sbar .sicons{display:flex;align-items:center;gap:6px;color:rgba(255,255,255,.9)}
+
+.body{position:relative;z-index:4;height:756px;padding:0 22px;display:flex;flex-direction:column}
+.homebar{position:absolute;z-index:6;bottom:9px;left:50%;transform:translateX(-50%);width:134px;height:5px;border-radius:99px;background:rgba(255,255,255,.30)}
+
+/* type */
+.h1{font-family:'Noto Kufi Arabic','Kufi';font-weight:700;font-size:25px;line-height:1.45;margin:0;letter-spacing:-.2px;color:#fbf7ec}
+.h2{font-family:'Noto Kufi Arabic','Kufi';font-weight:600;font-size:17px;margin:0;color:#fbf7ec}
+.sub{font-size:13.5px;line-height:1.85;color:rgba(240,236,226,.58);margin:8px 0 0}
+.eyebrow{font-family:'Noto Kufi Arabic','Kufi';font-size:11.5px;letter-spacing:.6px;color:rgba(240,198,90,.88)}
+.gold{background:linear-gradient(135deg,#ffe9b3,#f0c65a 52%,#cd9a31);-webkit-background-clip:text;background-clip:text;color:transparent}
+.muted{color:rgba(240,236,226,.52)}
+.tiny{font-size:12px;line-height:1.7;color:rgba(240,236,226,.45)}
+
+/* surfaces */
+.glass{background:linear-gradient(158deg,rgba(255,255,255,.11),rgba(255,255,255,.035));
+  border:1px solid rgba(255,255,255,.115);border-radius:28px;
+  box-shadow:0 22px 44px -22px rgba(0,0,0,.85),inset 0 1px 0 rgba(255,255,255,.13);
+  backdrop-filter:blur(18px) saturate(125%)}
+.glass-gold{background:linear-gradient(158deg,rgba(240,198,90,.17),rgba(240,198,90,.04));
+  border:1px solid rgba(240,198,90,.30);border-radius:28px;
+  box-shadow:0 22px 44px -24px rgba(0,0,0,.8),inset 0 1px 0 rgba(255,240,200,.22);
+  backdrop-filter:blur(18px) saturate(125%)}
+
+/* buttons */
+.btn{height:56px;border-radius:999px;border:0;display:flex;align-items:center;justify-content:center;gap:10px;
+  font-family:'Noto Kufi Arabic','Kufi';font-weight:700;font-size:15.5px;width:100%;cursor:pointer}
+.btn-gold{background:linear-gradient(135deg,#ffe7ae,#f0c65a 46%,#c8972e);color:#1b1205;
+  box-shadow:0 16px 34px -12px rgba(240,198,90,.6),inset 0 1px 0 rgba(255,255,255,.65)}
+.btn-ghost{background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.14);color:#f4efe4;
+  backdrop-filter:blur(12px);box-shadow:inset 0 1px 0 rgba(255,255,255,.10)}
+.btn-sm{height:38px;padding:0 18px;width:auto;font-size:12.5px;border-radius:999px}
+.btn-text{background:none;border:0;color:rgba(240,236,226,.62);font-family:'Noto Kufi Arabic','Kufi';font-size:13.5px;cursor:pointer}
+.icon-btn{width:42px;height:42px;border-radius:999px;display:flex;align-items:center;justify-content:center;
+  background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.12);color:#f3eee2;backdrop-filter:blur(10px)}
+
+/* fields */
+.field{height:60px;border-radius:999px;background:rgba(255,255,255,.055);border:1px solid rgba(255,255,255,.10);
+  display:flex;align-items:center;gap:12px;padding:0 20px;backdrop-filter:blur(10px)}
+.field .fi{color:rgba(240,198,90,.85);display:flex;flex-shrink:0}
+.field .val{font-size:14.5px;color:#f7f2e6}
+.field .ph{font-size:14.5px;color:rgba(240,236,226,.40)}
+.field .end{margin-inline-start:auto}
+.lbl{font-family:'Noto Kufi Arabic','Kufi';font-size:12.5px;color:rgba(240,236,226,.62);margin:0 0 8px 4px}
+
+/* chips */
+.chip{display:inline-flex;align-items:center;gap:6px;height:32px;padding:0 14px;border-radius:999px;
+  font-family:'Noto Kufi Arabic','Kufi';font-size:11.5px;font-weight:600;background:rgba(255,255,255,.07);
+  border:1px solid rgba(255,255,255,.11);color:rgba(246,241,230,.9)}
+.chip-gold{background:linear-gradient(135deg,rgba(240,198,90,.26),rgba(240,198,90,.10));
+  border-color:rgba(240,198,90,.42);color:#ffe4a6}
+.chip-soft{background:rgba(240,198,90,.10);border-color:rgba(240,198,90,.22);color:rgba(255,228,166,.95)}
+.dot{width:6px;height:6px;border-radius:50%;background:#f0c65a;box-shadow:0 0 10px rgba(240,198,90,.9)}
+
+/* avatars */
+.av{width:44px;height:44px;border-radius:50%;display:flex;align-items:center;justify-content:center;
+  font-family:'Noto Kufi Arabic','Kufi';font-weight:700;font-size:15px;color:#20180a;
+  background:linear-gradient(140deg,#ffe3a4,#e8b747);box-shadow:0 8px 18px -8px rgba(240,198,90,.8)}
+.av-soft{background:rgba(255,255,255,.09);border:1px solid rgba(255,255,255,.16);color:#f0c65a;backdrop-filter:blur(8px)}
+
+.row{display:flex;align-items:center}
+.between{justify-content:space-between}
+.gap6{gap:6px}.gap8{gap:8px}.gap10{gap:10px}.gap12{gap:12px}.gap14{gap:14px}.gap16{gap:16px}
+.col{display:flex;flex-direction:column}
+.grow{flex:1}
+.center{display:flex;align-items:center;justify-content:center}
+.stack{display:flex;flex-direction:column}
+
+/* nav top */
+.navtop{height:52px;display:flex;align-items:center;gap:14px;margin-top:4px}
+.navtop .t{font-family:'Noto Kufi Arabic','Kufi';font-weight:600;font-size:16px;color:#fbf7ec}
+.step{font-family:'Noto Kufi Arabic','Kufi';font-size:11.5px;color:rgba(240,198,90,.9);margin-inline-start:auto}
+
+/* segmented */
+.seg{display:flex;padding:5px;border-radius:999px;background:rgba(255,255,255,.06);
+  border:1px solid rgba(255,255,255,.09);backdrop-filter:blur(12px)}
+.seg-item{flex:1;height:44px;border-radius:999px;display:flex;align-items:center;justify-content:center;
+  font-family:'Noto Kufi Arabic','Kufi';font-size:13.5px;font-weight:600;color:rgba(240,236,226,.55)}
+.seg-item.on{background:linear-gradient(135deg,#ffe7ae,#f0c65a 48%,#c8972e);color:#1b1205;
+  box-shadow:0 10px 22px -10px rgba(240,198,90,.7)}
+
+/* bottom nav */
+.bnav{margin-top:auto;margin-bottom:14px;height:70px;border-radius:999px;display:flex;align-items:center;justify-content:space-around;
+  background:linear-gradient(158deg,rgba(255,255,255,.11),rgba(255,255,255,.04));
+  border:1px solid rgba(255,255,255,.12);box-shadow:0 20px 40px -18px rgba(0,0,0,.9),inset 0 1px 0 rgba(255,255,255,.14);
+  backdrop-filter:blur(20px) saturate(130%)}
+.bnav .it{display:flex;flex-direction:column;align-items:center;gap:4px;font-family:'Noto Kufi Arabic','Kufi';font-size:9.5px;color:rgba(240,236,226,.45)}
+.bnav .it.on{color:#f0c65a}
+.bnav .it.on .bub{background:rgba(240,198,90,.16);border-color:rgba(240,198,90,.35)}
+.bub{width:36px;height:36px;border-radius:999px;display:flex;align-items:center;justify-content:center;border:1px solid transparent}
+
+/* list row */
+.lrow{display:flex;align-items:center;gap:12px;padding:14px 16px;border-radius:22px;
+  background:rgba(255,255,255,.045);border:1px solid rgba(255,255,255,.08)}
+.lrow .nm{font-family:'Noto Kufi Arabic','Kufi';font-size:13px;font-weight:600;color:#f7f2e6}
+.lrow .mt{font-size:11.5px;color:rgba(240,236,226,.5);margin-top:3px}
+
+/* switch */
+.sw{width:46px;height:28px;border-radius:999px;background:linear-gradient(135deg,#ffe7ae,#f0c65a 50%,#c8972e);position:relative;box-shadow:inset 0 1px 2px rgba(0,0,0,.2)}
+.sw i{position:absolute;top:3px;right:3px;width:22px;height:22px;border-radius:50%;background:#1b1205;opacity:.85}
+
+/* misc */
+.divider{display:flex;align-items:center;gap:12px;color:rgba(240,236,226,.35);font-size:11.5px;font-family:'Noto Kufi Arabic','Kufi'}
+.divider span.l{flex:1;height:1px;background:linear-gradient(90deg,rgba(255,255,255,.02),rgba(255,255,255,.16),rgba(255,255,255,.02))}
+.tile{border-radius:24px;background:linear-gradient(158deg,rgba(255,255,255,.085),rgba(255,255,255,.03));
+  border:1px solid rgba(255,255,255,.09);box-shadow:inset 0 1px 0 rgba(255,255,255,.10);backdrop-filter:blur(14px)}
+.gbadge{width:46px;height:46px;border-radius:50%;display:flex;align-items:center;justify-content:center;
+  background:linear-gradient(140deg,rgba(240,198,90,.26),rgba(240,198,90,.07));
+  border:1px solid rgba(240,198,90,.34);color:#ffdf9e;box-shadow:0 10px 24px -12px rgba(240,198,90,.6)}
+@keyframes pulse{0%{box-shadow:0 0 0 0 rgba(240,198,90,.45)}70%{box-shadow:0 0 0 16px rgba(240,198,90,0)}100%{box-shadow:0 0 0 0 rgba(240,198,90,0)}}
+@keyframes float{0%{transform:translateY(0)}50%{transform:translateY(-5px)}100%{transform:translateY(0)}}
+.pulse{animation:pulse 2.4s ease-out infinite}
+.float{animation:float 5s ease-in-out infinite}
+
+/* prototype overrides on top of the mockup styles */
+html,body{margin:0;padding:0;height:100%;background:#05070c;overflow:hidden}
+body{display:flex;align-items:center;justify-content:center;font-family:'Noto Sans Arabic','SansAr',sans-serif;
+  -webkit-tap-highlight-color:transparent;-webkit-user-select:none;user-select:none}
+.stage{position:relative;width:min(390px,100vw);height:min(844px,100dvh);overflow:hidden;border-radius:46px;
+  box-shadow:0 50px 140px -40px #000,0 0 0 1px rgba(255,255,255,.07)}
+@media (max-width:440px){.stage{border-radius:0;box-shadow:none}}
+.screen{position:absolute;inset:0;width:100%;height:100%;overflow:hidden;opacity:0;pointer-events:none;
+  transform:translateX(100%);will-change:transform,opacity;
+  transition:transform .46s cubic-bezier(.2,1.06,.3,1),opacity .3s ease}
+.screen.active{opacity:1;pointer-events:auto;transform:translateX(0)}
+.screen .body{height:calc(100% - 54px);overflow-y:auto;overscroll-behavior:contain;padding-bottom:20px;
+  scrollbar-width:none}
+.screen .body::-webkit-scrollbar{display:none}
+[data-go],[data-back]{cursor:pointer}
+.btn,.tile,.lrow,.it,.icon-btn,.chip,[data-go],[data-back]{transition:transform .18s cubic-bezier(.2,1.1,.3,1),filter .18s,opacity .18s}
+.btn:active,.tile:active,.lrow:active,.it:active,.icon-btn:active,.chip:active,
+[data-go]:active,[data-back]:active{transform:scale(.97);filter:brightness(1.08)}
+.ghostbtn{position:fixed;left:14px;bottom:14px;z-index:99;font-family:'Noto Kufi Arabic','Kufi',sans-serif;font-size:10.5px;
+  color:rgba(255,255,255,.42);background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.12);
+  border-radius:999px;padding:7px 12px;cursor:pointer;backdrop-filter:blur(10px)}
+@media (max-width:440px){.ghostbtn{display:none}}
+.hint{font-family:'Noto Kufi Arabic','Kufi',sans-serif}
+</style>
+</head>
+<body>
+<div class="stage" id="stage">
+<section class="screen" id="s-01-welcome" data-id="01-welcome">
+<div class="orb orb1"></div><div class="orb orb2"></div><div class="orb orb3"></div>
+<div class="sbar"><span>9:41</span><span class="sicons">
+  <svg width="17" height="11" viewBox="0 0 17 11" fill="currentColor"><rect x="0" y="7" width="3" height="4" rx="1.2"/><rect x="4.6" y="5" width="3" height="6" rx="1.2"/><rect x="9.2" y="2.6" width="3" height="8.4" rx="1.2"/><rect x="13.8" y="0" width="3" height="11" rx="1.2" opacity=".35"/></svg>
+  <svg width="16" height="11" viewBox="0 0 16 11" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><path d="M1.2 3.6a10 10 0 0 1 13.6 0"/><path d="M3.8 6.4a6.2 6.2 0 0 1 8.4 0"/><circle cx="8" cy="9.4" r=".9" fill="currentColor" stroke="none"/></svg>
+  <svg width="24" height="11" viewBox="0 0 24 11" fill="none"><rect x=".7" y=".7" width="19.6" height="9.6" rx="3" stroke="currentColor" stroke-opacity=".5" stroke-width="1.2"/><rect x="2.4" y="2.4" width="14" height="6.2" rx="1.8" fill="currentColor"/><path d="M22 4.2v2.6a2.2 2.2 0 0 0 0-2.6Z" fill="currentColor" fill-opacity=".5"/></svg>
+</span></div><div class="body">
+  <div class="col" style="flex:1;align-items:center;padding-top:10px">
+    <div class="row" style="width:100%;justify-content:center"><span class="chip chip-soft"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" ><path d="M12 3.1L19 6v6c0 4.3-3 7.3-7 8.7C8 19.3 5 16.3 5 12V6l7-2.9Z"/><path d="M9.3 12.1l2 2 3.5-3.9"/></svg> منصة خدمة الكنيسة</span></div>
+    <div class="float" style="margin-top:26px;width:112px;height:112px;border-radius:50%;display:flex;align-items:center;justify-content:center;
+      background:radial-gradient(circle at 34% 26%,rgba(255,231,174,.22),rgba(240,198,90,.05) 62%,transparent 72%);
+      border:1px solid rgba(240,198,90,.34);box-shadow:0 0 0 10px rgba(240,198,90,.06),0 0 60px -10px rgba(240,198,90,.55),inset 0 1px 0 rgba(255,240,200,.35)"><svg width="46" height="46" viewBox="0 0 48 48" fill="none">
+  <path d="M24 8v32M12 20h24" stroke="url(#gg)" stroke-width="3.4" stroke-linecap="round"/>
+  <circle cx="24" cy="8" r="3.2" fill="#ffe7ae"/><circle cx="24" cy="40" r="3.2" fill="#ffe7ae"/>
+  <circle cx="12" cy="20" r="3.2" fill="#ffe7ae"/><circle cx="36" cy="20" r="3.2" fill="#ffe7ae"/>
+  <defs><linearGradient id="gg" x1="12" y1="8" x2="36" y2="40" gradientUnits="userSpaceOnUse">
+    <stop stop-color="#ffe7ae"/><stop offset=".5" stop-color="#f0c65a"/><stop offset="1" stop-color="#c8972e"/>
+  </linearGradient></defs></svg></div>
+    <div style="font-family:'Kufi';font-weight:700;font-size:38px;margin-top:22px;letter-spacing:-.5px" class="gold">بي جوري</div>
+    <div style="font-family:'Kufi';font-size:12px;letter-spacing:2.4px;color:rgba(240,236,226,.45);margin-top:10px">افتقاد · خدمة · متابعة</div>
+  </div>
+
+  <div class="glass" style="padding:12px;margin-top:6px">
+    <div style="position:relative;height:152px;border-radius:22px;overflow:hidden;
+      background:radial-gradient(120% 120% at 80% 0%,rgba(240,198,90,.34),transparent 58%),linear-gradient(150deg,#1b2942,#0e1726)">
+      <div style="position:absolute;inset:0;background:
+        radial-gradient(closest-side at 28% 78%,rgba(120,160,255,.20),transparent),
+        radial-gradient(closest-side at 76% 30%,rgba(240,198,90,.22),transparent)"></div>
+      <div class="center" style="position:absolute;inset:0">
+        <div class="pulse" style="width:62px;height:62px;border-radius:50%;display:flex;align-items:center;justify-content:center;
+          background:linear-gradient(140deg,#ffe7ae,#f0c65a 50%,#c8972e);color:#1b1205;box-shadow:0 16px 30px -10px rgba(240,198,90,.75)">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" ><path d="M9.2 6.4L17.8 12 9.2 17.6Z" fill="currentColor" stroke="none"/></svg>
+        </div>
+      </div>
+      <div style="position:absolute;top:12px;right:12px" class="chip chip-gold">فيديو تعريفي · 0:45</div>
+      <div style="position:absolute;bottom:12px;left:12px;display:flex;gap:4px;align-items:center">
+        <span style="width:16px;height:4px;border-radius:9px;background:#f0c65a"></span>
+        <span style="width:4px;height:4px;border-radius:9px;background:rgba(255,255,255,.4)"></span>
+        <span style="width:4px;height:4px;border-radius:9px;background:rgba(255,255,255,.4)"></span>
+      </div>
+    </div>
+    <div style="padding:14px 10px 6px">
+      <div class="h2">اعرف بي جوري في دقيقة</div>
+      <div class="sub" style="margin-top:6px">الافتقاد، الحضور، الترانيم وكل خدمتك في مكان واحد.</div>
+    </div>
+  </div>
+
+  <div class="col gap10" style="margin-top:auto;margin-bottom:34px">
+    <button class="btn btn-gold" data-go="login">ابدأ الآن <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" ><path d="M14.5 6l-6 6 6 6"/></svg></button>
+    <button class="btn-text" data-go="login">تخطّي التعريف</button>
+    <div style="text-align:center;font-family:'Kufi';font-size:10.5px;letter-spacing:1.6px;color:rgba(240,236,226,.28);margin-top:4px">DESIGNED BY MINA MONIR</div>
+  </div></div><div class="homebar"></div><div class="veil"></div></section>
+<section class="screen" id="s-02-login" data-id="02-login">
+<div class="orb orb1"></div><div class="orb orb2"></div><div class="orb orb3"></div>
+<div class="sbar"><span>9:41</span><span class="sicons">
+  <svg width="17" height="11" viewBox="0 0 17 11" fill="currentColor"><rect x="0" y="7" width="3" height="4" rx="1.2"/><rect x="4.6" y="5" width="3" height="6" rx="1.2"/><rect x="9.2" y="2.6" width="3" height="8.4" rx="1.2"/><rect x="13.8" y="0" width="3" height="11" rx="1.2" opacity=".35"/></svg>
+  <svg width="16" height="11" viewBox="0 0 16 11" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><path d="M1.2 3.6a10 10 0 0 1 13.6 0"/><path d="M3.8 6.4a6.2 6.2 0 0 1 8.4 0"/><circle cx="8" cy="9.4" r=".9" fill="currentColor" stroke="none"/></svg>
+  <svg width="24" height="11" viewBox="0 0 24 11" fill="none"><rect x=".7" y=".7" width="19.6" height="9.6" rx="3" stroke="currentColor" stroke-opacity=".5" stroke-width="1.2"/><rect x="2.4" y="2.4" width="14" height="6.2" rx="1.8" fill="currentColor"/><path d="M22 4.2v2.6a2.2 2.2 0 0 0 0-2.6Z" fill="currentColor" fill-opacity=".5"/></svg>
+</span></div><div class="body">
+  <div class="navtop"><div class="icon-btn" data-back><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" ><path d="M9.5 6l6 6-6 6"/></svg></div></div>
+  <div style="margin-top:4px">
+    <h1 class="h1">أهلاً بيك في <span class="gold">بي جوري</span></h1>
+    <p class="sub">سجّل دخولك وكمّل خدمتك، وكل مخدوم تحت إيدك.</p>
+  </div>
+  <div class="seg" style="margin-top:18px"><div class="seg-item on">تسجيل الدخول</div><div class="seg-item">حساب جديد</div></div>
+  <div class="col gap12" style="margin-top:16px">
+    <div><div class="lbl">البريد الإلكتروني</div>
+      <div class="field"><span class="fi"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" ><rect x="3" y="5.6" width="18" height="12.8" rx="5.4"/><path d="M4.4 8.2l7.6 4.8 7.6-4.8"/></svg></span><span class="val">mina.moneer@gmail.com</span></div></div>
+    <div><div class="lbl">كلمة المرور</div>
+      <div class="field"><span class="fi"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" ><rect x="4.6" y="10.4" width="14.8" height="9.8" rx="4.4"/><path d="M8.4 10.4V8.1a3.6 3.6 0 0 1 7.2 0v2.3"/></svg></span><span class="val" style="letter-spacing:2px">••••••••••</span><span class="fi end" style="color:rgba(240,236,226,.45)"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" ><path d="M2.8 12S6.2 6.2 12 6.2 21.2 12 21.2 12 17.8 17.8 12 17.8 2.8 12 2.8 12Z"/><circle cx="12" cy="12" r="2.6"/></svg></span></div></div>
+    <div class="row between"><span style="font-family:'Kufi';font-size:12.5px;color:#f0c65a">نسيت كلمة السر؟</span>
+      <span class="row gap6" style="font-family:'Kufi';font-size:12px;color:rgba(240,236,226,.5)"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" ><path d="M12 3.1L19 6v6c0 4.3-3 7.3-7 8.7C8 19.3 5 16.3 5 12V6l7-2.9Z"/><path d="M9.3 12.1l2 2 3.5-3.9"/></svg> دخول آمن</span></div>
+  </div>
+  <button class="btn btn-gold" style="margin-top:16px" data-go="choice">دخول</button>
+  <div class="divider" style="margin:14px 0"><span class="l"></span>أو<span class="l"></span></div>
+  <button class="btn btn-ghost" data-go="code"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" ><circle cx="8.4" cy="15.6" r="3.6"/><path d="M11 13L19.6 4.4"/><path d="M16.4 4.6h3.2v3.2"/></svg> الدخول بكود الخدمة</button>
+  <div class="col" style="align-items:center;gap:8px;margin-top:12px">
+    <div style="width:52px;height:52px;border-radius:50%;display:flex;align-items:center;justify-content:center;
+      background:linear-gradient(155deg,rgba(255,255,255,.10),rgba(255,255,255,.03));border:1px solid rgba(240,198,90,.30);
+      color:#ffdf9e;box-shadow:inset 0 1px 0 rgba(255,255,255,.16),0 14px 30px -18px #000"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" ><path d="M4.4 8.4V6.6a2 2 0 0 1 2-2h1.8M15.8 4.6h1.8a2 2 0 0 1 2 2v1.8M19.6 15.6v1.8a2 2 0 0 1-2 2h-1.8M8.2 19.4H6.4a2 2 0 0 1-2-2v-1.8"/><path d="M8 12h8"/></svg></div>
+    <span style="font-family:'Kufi';font-size:11.5px;color:rgba(240,236,226,.55)">دخول سريع بالبصمة</span>
+  </div>
+  <div style="margin-top:auto;margin-bottom:26px;text-align:center">
+    <div style="font-family:'Kufi';font-size:12.5px;color:rgba(240,236,226,.55)">معندكش حساب؟ <span style="color:#f0c65a">أنشئ حساب جديد</span></div>
+  </div></div><div class="homebar"></div><div class="veil"></div></section>
+<section class="screen" id="s-03-choice" data-id="03-choice">
+<div class="orb orb1"></div><div class="orb orb2"></div><div class="orb orb3"></div>
+<div class="sbar"><span>9:41</span><span class="sicons">
+  <svg width="17" height="11" viewBox="0 0 17 11" fill="currentColor"><rect x="0" y="7" width="3" height="4" rx="1.2"/><rect x="4.6" y="5" width="3" height="6" rx="1.2"/><rect x="9.2" y="2.6" width="3" height="8.4" rx="1.2"/><rect x="13.8" y="0" width="3" height="11" rx="1.2" opacity=".35"/></svg>
+  <svg width="16" height="11" viewBox="0 0 16 11" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><path d="M1.2 3.6a10 10 0 0 1 13.6 0"/><path d="M3.8 6.4a6.2 6.2 0 0 1 8.4 0"/><circle cx="8" cy="9.4" r=".9" fill="currentColor" stroke="none"/></svg>
+  <svg width="24" height="11" viewBox="0 0 24 11" fill="none"><rect x=".7" y=".7" width="19.6" height="9.6" rx="3" stroke="currentColor" stroke-opacity=".5" stroke-width="1.2"/><rect x="2.4" y="2.4" width="14" height="6.2" rx="1.8" fill="currentColor"/><path d="M22 4.2v2.6a2.2 2.2 0 0 0 0-2.6Z" fill="currentColor" fill-opacity=".5"/></svg>
+</span></div><div class="body">
+  <div class="navtop"><div class="icon-btn" data-go="login"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" ><path d="M15 8.2V6.6a2 2 0 0 0-2-2H6.6a2 2 0 0 0-2 2v10.8a2 2 0 0 0 2 2H13a2 2 0 0 0 2-2v-1.6"/><path d="M10.4 12h10M17.6 9.2l3 2.8-3 2.8"/></svg></div><div class="t">البداية</div></div>
+  <div style="margin-top:16px">
+    <h1 class="h1">أهلاً مينا،<br>هنبدأ إزاي؟</h1>
+    <p class="sub">كل كنيسة على بي جوري مستقلة ببياناتها وخدماتها وصلاحياتها.</p>
+  </div>
+
+  <div class="glass-gold" data-go="create" style="margin-top:26px;padding:20px;display:flex;gap:14px;align-items:center">
+    <div class="gbadge" style="width:52px;height:52px"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" ><path d="M12 2.6v3.1M10.4 4.15h3.2"/><path d="M4.6 21v-9.4L12 6.4l7.4 5.2V21"/><path d="M9.4 21v-4.3a2.6 2.6 0 0 1 5.2 0V21"/></svg></div>
+    <div class="grow"><div class="h2">إنشاء كنيسة</div>
+      <div class="sub" style="margin-top:4px;font-size:12.5px">ابدأ كنيسة جديدة وضيف خدماتها وأمناءها.</div></div>
+    <span style="color:#f0c65a;display:flex"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" ><path d="M14.5 6l-6 6 6 6"/></svg></span>
+  </div>
+
+  <div class="glass" data-go="code" style="margin-top:14px;padding:20px;display:flex;gap:14px;align-items:center">
+    <div class="gbadge" style="width:52px;height:52px;background:rgba(255,255,255,.07);border-color:rgba(255,255,255,.16);color:#f6f1e6"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" ><circle cx="8.4" cy="15.6" r="3.6"/><path d="M11 13L19.6 4.4"/><path d="M16.4 4.6h3.2v3.2"/></svg></div>
+    <div class="grow"><div class="h2">الانضمام لكنيسة</div>
+      <div class="sub" style="margin-top:4px;font-size:12.5px">معاك كود خدمة؟ انضم لخدمتك في خطوتين.</div></div>
+    <span style="color:rgba(246,241,230,.5);display:flex"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" ><path d="M14.5 6l-6 6 6 6"/></svg></span>
+  </div>
+
+  <div class="row gap10" style="margin-top:18px;padding:14px 16px;border-radius:22px;background:rgba(255,255,255,.035);border:1px solid rgba(255,255,255,.07)">
+    <span style="color:rgba(240,198,90,.8);display:flex"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" ><path d="M12 3.1L19 6v6c0 4.3-3 7.3-7 8.7C8 19.3 5 16.3 5 12V6l7-2.9Z"/><path d="M9.3 12.1l2 2 3.5-3.9"/></svg></span>
+    <div class="tiny" style="flex:1;line-height:1.75">انضمامك بيتم بموافقة أمين الخدمة، وكل بياناتك محفوظة لجنب كنيسة واحدة.</div>
+  </div>
+
+  <div class="glass" style="margin-top:14px;padding:14px 16px;display:flex;align-items:center;gap:12px;border-radius:22px">
+    <span style="width:34px;height:34px;border-radius:50%;display:flex;align-items:center;justify-content:center;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.12);color:rgba(240,198,90,.85)"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" ><path d="M4.4 6.6A2.6 2.6 0 0 1 7 4h12v14H7a2.6 2.6 0 0 0-2.6 2.6V6.6Z"/><path d="M8.4 8.6h6.8"/></svg></span>
+    <div class="grow"><div style="font-family:'Kufi';font-size:12px">محتاج تعرف بي جوري بتعمل إيه؟</div>
+      <div class="tiny" style="margin-top:2px">شوف الفيديو التعريفي في دقيقة</div></div>
+    <span style="color:rgba(240,198,90,.85);display:flex"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" ><path d="M14.5 6l-6 6 6 6"/></svg></span>
+  </div>
+  <div style="margin-top:auto;margin-bottom:34px;text-align:center;font-family:'Kufi';font-size:11px;color:rgba(240,236,226,.35)">عندك أكتر من خدمة؟ تقدر تنضم لكل واحدة بكودها.</div></div><div class="homebar"></div><div class="veil"></div></section>
+<section class="screen" id="s-04-create-church" data-id="04-create-church">
+<div class="orb orb1"></div><div class="orb orb2"></div><div class="orb orb3"></div>
+<div class="sbar"><span>9:41</span><span class="sicons">
+  <svg width="17" height="11" viewBox="0 0 17 11" fill="currentColor"><rect x="0" y="7" width="3" height="4" rx="1.2"/><rect x="4.6" y="5" width="3" height="6" rx="1.2"/><rect x="9.2" y="2.6" width="3" height="8.4" rx="1.2"/><rect x="13.8" y="0" width="3" height="11" rx="1.2" opacity=".35"/></svg>
+  <svg width="16" height="11" viewBox="0 0 16 11" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><path d="M1.2 3.6a10 10 0 0 1 13.6 0"/><path d="M3.8 6.4a6.2 6.2 0 0 1 8.4 0"/><circle cx="8" cy="9.4" r=".9" fill="currentColor" stroke="none"/></svg>
+  <svg width="24" height="11" viewBox="0 0 24 11" fill="none"><rect x=".7" y=".7" width="19.6" height="9.6" rx="3" stroke="currentColor" stroke-opacity=".5" stroke-width="1.2"/><rect x="2.4" y="2.4" width="14" height="6.2" rx="1.8" fill="currentColor"/><path d="M22 4.2v2.6a2.2 2.2 0 0 0 0-2.6Z" fill="currentColor" fill-opacity=".5"/></svg>
+</span></div><div class="body">
+  <div class="navtop"><div class="icon-btn" data-back><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" ><path d="M9.5 6l6 6-6 6"/></svg></div><div class="t">طلب إنشاء كنيسة</div><span class="step">خطوة 2 من 3</span></div>
+  <div style="margin-top:6px"><h1 class="h1" style="font-size:22px">بيانات الكنيسة</h1>
+    <p class="sub" style="margin-top:6px">اكتب البيانات بدقة، هنراجعها ونبعت تنبيه للكاهن المسؤول.</p></div>
+
+  <div class="col gap10" style="margin-top:16px">
+    <div><div class="lbl">اسم الكنيسة</div>
+      <div class="field" style="height:56px"><span class="fi"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" ><path d="M12 2.6v3.1M10.4 4.15h3.2"/><path d="M4.6 21v-9.4L12 6.4l7.4 5.2V21"/><path d="M9.4 21v-4.3a2.6 2.6 0 0 1 5.2 0V21"/></svg></span><span class="val">كنيسة الملاك ميخائيل</span></div></div>
+    <div><div class="lbl">الإيبارشية / المنطقة</div>
+      <div class="field" style="height:56px"><span class="fi"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" ><path d="M12 20.8s6-5.5 6-9.9a6 6 0 1 0-12 0c0 4.4 6 9.9 6 9.9Z"/><circle cx="12" cy="10.8" r="2.3"/></svg></span><span class="val">شرق الصف — الجيزة</span></div></div>
+    <div class="row gap10">
+      <div style="flex:1"><div class="lbl">الكاهن المسؤول</div>
+        <div class="field" style="height:56px;padding:0 16px"><span class="fi"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" ><circle cx="12" cy="8.2" r="3.6"/><path d="M4.8 20c0-3.7 3.2-6 7.2-6s7.2 2.3 7.2 6"/></svg></span><span class="val" style="font-size:13.5px">أبونا ميخائيل</span></div></div>
+      <div style="flex:1"><div class="lbl">رقم موبايله</div>
+        <div class="field" style="height:56px;padding:0 16px"><span class="fi"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" ><path d="M6.1 4.6h2.8l1.5 3.9-1.9 1.4a10.2 10.2 0 0 0 5.5 5.5l1.4-1.9 3.9 1.5v2.8a2 2 0 0 1-2.2 2A16.2 16.2 0 0 1 4.1 6.8a2 2 0 0 1 2-2.2Z"/></svg></span><span class="val" style="font-size:13.5px;direction:ltr">0100 123 4567</span></div></div>
+    </div>
+    <div><div class="lbl">عدد المخدومين التقريبي</div>
+      <div class="row gap8">
+        <span class="chip" style="height:36px">أقل من 50</span>
+        <span class="chip chip-gold" style="height:36px">50 – 150 <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" ><path d="M5.6 12.4l4.4 4.4L18.4 7.6"/></svg></span>
+        <span class="chip" style="height:36px">أكتر من 150</span>
+      </div></div>
+  </div>
+
+  <div class="row gap10" style="margin-top:14px;padding:13px 15px;border-radius:20px;background:rgba(240,198,90,.10);border:1px solid rgba(240,198,90,.24)">
+    <span style="color:#ffdf9e;display:flex"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" ><path d="M6.6 10.2a5.4 5.4 0 0 1 10.8 0c0 3.9 1.5 5.1 1.5 5.1H5.1s1.5-1.2 1.5-5.1Z"/><path d="M10.1 18.4a2 2 0 0 0 3.8 0"/></svg></span>
+    <div style="font-size:12px;line-height:1.7;color:rgba(255,236,196,.9);flex:1">هيتبعت تنبيه للكاهن المسؤول على رقمه للموافقة على الطلب.</div>
+  </div>
+
+  <div style="margin-top:auto;margin-bottom:34px"><button class="btn btn-gold" data-go="pending">إرسال الطلب <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" ><path d="M14.5 6l-6 6 6 6"/></svg></button>
+    <div class="tiny" style="text-align:center;margin-top:10px">الكنيسة بتتفعّل بعد موافقة الكاهن المسؤول</div></div></div><div class="homebar"></div><div class="veil"></div></section>
+<section class="screen" id="s-05-service-code" data-id="05-service-code">
+<div class="orb orb1"></div><div class="orb orb2"></div><div class="orb orb3"></div>
+<div class="sbar"><span>9:41</span><span class="sicons">
+  <svg width="17" height="11" viewBox="0 0 17 11" fill="currentColor"><rect x="0" y="7" width="3" height="4" rx="1.2"/><rect x="4.6" y="5" width="3" height="6" rx="1.2"/><rect x="9.2" y="2.6" width="3" height="8.4" rx="1.2"/><rect x="13.8" y="0" width="3" height="11" rx="1.2" opacity=".35"/></svg>
+  <svg width="16" height="11" viewBox="0 0 16 11" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><path d="M1.2 3.6a10 10 0 0 1 13.6 0"/><path d="M3.8 6.4a6.2 6.2 0 0 1 8.4 0"/><circle cx="8" cy="9.4" r=".9" fill="currentColor" stroke="none"/></svg>
+  <svg width="24" height="11" viewBox="0 0 24 11" fill="none"><rect x=".7" y=".7" width="19.6" height="9.6" rx="3" stroke="currentColor" stroke-opacity=".5" stroke-width="1.2"/><rect x="2.4" y="2.4" width="14" height="6.2" rx="1.8" fill="currentColor"/><path d="M22 4.2v2.6a2.2 2.2 0 0 0 0-2.6Z" fill="currentColor" fill-opacity=".5"/></svg>
+</span></div><div class="body">
+  <div class="navtop"><div class="icon-btn" data-back><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" ><path d="M9.5 6l6 6-6 6"/></svg></div><div class="t">كود الخدمة</div></div>
+  <div style="margin-top:8px"><h1 class="h1" style="font-size:22px">اكتب كود الخدمة</h1>
+    <p class="sub" style="margin-top:6px">الكود بيوصلك من أمين خدمتك، وبيوصل حسابك بالخدمة الصح.</p></div>
+
+  <div class="glass" style="margin-top:18px;padding:14px 16px;display:flex;align-items:center;gap:12px;border-radius:24px">
+    <div class="gbadge" style="width:42px;height:42px"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" ><path d="M12 2.6v3.1M10.4 4.15h3.2"/><path d="M4.6 21v-9.4L12 6.4l7.4 5.2V21"/><path d="M9.4 21v-4.3a2.6 2.6 0 0 1 5.2 0V21"/></svg></div>
+    <div class="grow"><div class="nm" style="font-family:'Kufi';font-size:13px;font-weight:600">كنيسة الملاك ميخائيل</div>
+      <div class="mt" style="font-size:11.5px;color:rgba(240,236,226,.5);margin-top:3px">خدمة الشباب · شرق الصف</div></div>
+    <span style="font-family:'Kufi';font-size:11.5px;color:#f0c65a">تغيير</span>
+  </div>
+
+  <div class="row gap10" style="margin-top:26px;justify-content:space-between;direction:ltr">
+    <div style="width:50px;height:64px;border-radius:22px;display:flex;align-items:center;justify-content:center;
+      font-family:'Kufi';font-weight:700;font-size:24px;color:#fbf7ec;
+      background:rgba(255,255,255,.06);
+      border:1px solid rgba(255,255,255,.10);
+      box-shadow:inset 0 1px 0 rgba(255,255,255,.10)">
+      7</div><div style="width:50px;height:64px;border-radius:22px;display:flex;align-items:center;justify-content:center;
+      font-family:'Kufi';font-weight:700;font-size:24px;color:#fbf7ec;
+      background:rgba(255,255,255,.06);
+      border:1px solid rgba(255,255,255,.10);
+      box-shadow:inset 0 1px 0 rgba(255,255,255,.10)">
+      4</div><div style="width:50px;height:64px;border-radius:22px;display:flex;align-items:center;justify-content:center;
+      font-family:'Kufi';font-weight:700;font-size:24px;color:#fbf7ec;
+      background:rgba(255,255,255,.06);
+      border:1px solid rgba(255,255,255,.10);
+      box-shadow:inset 0 1px 0 rgba(255,255,255,.10)">
+      2</div><div style="width:50px;height:64px;border-radius:22px;display:flex;align-items:center;justify-content:center;
+      font-family:'Kufi';font-weight:700;font-size:24px;color:#fbf7ec;
+      background:rgba(255,255,255,.06);
+      border:1px solid rgba(255,255,255,.10);
+      box-shadow:inset 0 1px 0 rgba(255,255,255,.10)">
+      9</div><div style="width:50px;height:64px;border-radius:22px;display:flex;align-items:center;justify-content:center;
+      font-family:'Kufi';font-weight:700;font-size:24px;color:#fbf7ec;
+      background:rgba(255,255,255,.06);
+      border:1px solid rgba(255,255,255,.10);
+      box-shadow:inset 0 1px 0 rgba(255,255,255,.10)">
+      1</div><div style="width:50px;height:64px;border-radius:22px;display:flex;align-items:center;justify-content:center;
+      font-family:'Kufi';font-weight:700;font-size:24px;color:#fbf7ec;
+      background:rgba(240,198,90,.10);
+      border:1px solid rgba(240,198,90,.55);
+      box-shadow:0 0 24px -6px rgba(240,198,90,.6),inset 0 1px 0 rgba(255,255,255,.16)">
+      <span style="width:2px;height:24px;border-radius:9px;background:#f0c65a"></span></div>
+  </div>
+
+  <div class="row gap10" style="margin-top:16px;padding:13px 15px;border-radius:20px;background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.08)">
+    <span style="color:rgba(240,198,90,.8);display:flex"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" ><circle cx="8.4" cy="15.6" r="3.6"/><path d="M11 13L19.6 4.4"/><path d="M16.4 4.6h3.2v3.2"/></svg></span>
+    <div style="font-size:11.5px;line-height:1.75;color:rgba(240,236,226,.55);flex:1">الكود بيغيّر كل فترة. لو مش معاك، اطلبه من أمين خدمتك.</div>
+  </div>
+
+<div style="display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:18px;direction:ltr">
+    <div style="height:52px;border-radius:999px;display:flex;align-items:center;justify-content:center;
+      font-family:'Kufi';font-weight:600;font-size:19px;color:#f7f2e6;
+      background:linear-gradient(160deg,rgba(255,255,255,.09),rgba(255,255,255,.028));border:1px solid rgba(255,255,255,.09);
+      box-shadow:inset 0 1px 0 rgba(255,255,255,.10)">1</div><div style="height:52px;border-radius:999px;display:flex;align-items:center;justify-content:center;
+      font-family:'Kufi';font-weight:600;font-size:19px;color:#f7f2e6;
+      background:linear-gradient(160deg,rgba(255,255,255,.09),rgba(255,255,255,.028));border:1px solid rgba(255,255,255,.09);
+      box-shadow:inset 0 1px 0 rgba(255,255,255,.10)">2</div><div style="height:52px;border-radius:999px;display:flex;align-items:center;justify-content:center;
+      font-family:'Kufi';font-weight:600;font-size:19px;color:#f7f2e6;
+      background:linear-gradient(160deg,rgba(255,255,255,.09),rgba(255,255,255,.028));border:1px solid rgba(255,255,255,.09);
+      box-shadow:inset 0 1px 0 rgba(255,255,255,.10)">3</div><div style="height:52px;border-radius:999px;display:flex;align-items:center;justify-content:center;
+      font-family:'Kufi';font-weight:600;font-size:19px;color:#f7f2e6;
+      background:linear-gradient(160deg,rgba(255,255,255,.09),rgba(255,255,255,.028));border:1px solid rgba(255,255,255,.09);
+      box-shadow:inset 0 1px 0 rgba(255,255,255,.10)">4</div><div style="height:52px;border-radius:999px;display:flex;align-items:center;justify-content:center;
+      font-family:'Kufi';font-weight:600;font-size:19px;color:#f7f2e6;
+      background:linear-gradient(160deg,rgba(255,255,255,.09),rgba(255,255,255,.028));border:1px solid rgba(255,255,255,.09);
+      box-shadow:inset 0 1px 0 rgba(255,255,255,.10)">5</div><div style="height:52px;border-radius:999px;display:flex;align-items:center;justify-content:center;
+      font-family:'Kufi';font-weight:600;font-size:19px;color:#f7f2e6;
+      background:linear-gradient(160deg,rgba(255,255,255,.09),rgba(255,255,255,.028));border:1px solid rgba(255,255,255,.09);
+      box-shadow:inset 0 1px 0 rgba(255,255,255,.10)">6</div><div style="height:52px;border-radius:999px;display:flex;align-items:center;justify-content:center;
+      font-family:'Kufi';font-weight:600;font-size:19px;color:#f7f2e6;
+      background:linear-gradient(160deg,rgba(255,255,255,.09),rgba(255,255,255,.028));border:1px solid rgba(255,255,255,.09);
+      box-shadow:inset 0 1px 0 rgba(255,255,255,.10)">7</div><div style="height:52px;border-radius:999px;display:flex;align-items:center;justify-content:center;
+      font-family:'Kufi';font-weight:600;font-size:19px;color:#f7f2e6;
+      background:linear-gradient(160deg,rgba(255,255,255,.09),rgba(255,255,255,.028));border:1px solid rgba(255,255,255,.09);
+      box-shadow:inset 0 1px 0 rgba(255,255,255,.10)">8</div><div style="height:52px;border-radius:999px;display:flex;align-items:center;justify-content:center;
+      font-family:'Kufi';font-weight:600;font-size:19px;color:#f7f2e6;
+      background:linear-gradient(160deg,rgba(255,255,255,.09),rgba(255,255,255,.028));border:1px solid rgba(255,255,255,.09);
+      box-shadow:inset 0 1px 0 rgba(255,255,255,.10)">9</div>
+    <div style="height:52px;border-radius:999px;display:flex;align-items:center;justify-content:center;color:rgba(240,198,90,.85);
+      background:rgba(240,198,90,.08);border:1px solid rgba(240,198,90,.22)"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" ><path d="M4.4 8.4V6.6a2 2 0 0 1 2-2h1.8M15.8 4.6h1.8a2 2 0 0 1 2 2v1.8M19.6 15.6v1.8a2 2 0 0 1-2 2h-1.8M8.2 19.4H6.4a2 2 0 0 1-2-2v-1.8"/><path d="M8 12h8"/></svg></div>
+    <div style="height:52px;border-radius:999px;display:flex;align-items:center;justify-content:center;
+      font-family:'Kufi';font-weight:600;font-size:19px;color:#f7f2e6;
+      background:linear-gradient(160deg,rgba(255,255,255,.09),rgba(255,255,255,.028));border:1px solid rgba(255,255,255,.09)">0</div>
+    <div style="height:52px;border-radius:999px;display:flex;align-items:center;justify-content:center;color:rgba(246,241,230,.55);
+      background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.07)">
+      <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M9.2 5.2h10a2 2 0 0 1 2 2v9.6a2 2 0 0 1-2 2h-10L3.4 12l5.8-6.8Z"/><path d="M12.4 9.6l4.6 4.8M17 9.6l-4.6 4.8"/></svg>
+    </div>
+  </div>
+  <div style="margin-top:auto;margin-bottom:34px"><button class="btn btn-gold" data-go="stage">تأكيد الكود</button></div></div><div class="homebar"></div><div class="veil"></div></section>
+<section class="screen" id="s-06-age-stage" data-id="06-age-stage">
+<div class="orb orb1"></div><div class="orb orb2"></div><div class="orb orb3"></div>
+<div class="sbar"><span>9:41</span><span class="sicons">
+  <svg width="17" height="11" viewBox="0 0 17 11" fill="currentColor"><rect x="0" y="7" width="3" height="4" rx="1.2"/><rect x="4.6" y="5" width="3" height="6" rx="1.2"/><rect x="9.2" y="2.6" width="3" height="8.4" rx="1.2"/><rect x="13.8" y="0" width="3" height="11" rx="1.2" opacity=".35"/></svg>
+  <svg width="16" height="11" viewBox="0 0 16 11" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><path d="M1.2 3.6a10 10 0 0 1 13.6 0"/><path d="M3.8 6.4a6.2 6.2 0 0 1 8.4 0"/><circle cx="8" cy="9.4" r=".9" fill="currentColor" stroke="none"/></svg>
+  <svg width="24" height="11" viewBox="0 0 24 11" fill="none"><rect x=".7" y=".7" width="19.6" height="9.6" rx="3" stroke="currentColor" stroke-opacity=".5" stroke-width="1.2"/><rect x="2.4" y="2.4" width="14" height="6.2" rx="1.8" fill="currentColor"/><path d="M22 4.2v2.6a2.2 2.2 0 0 0 0-2.6Z" fill="currentColor" fill-opacity=".5"/></svg>
+</span></div><div class="body">
+  <div class="navtop"><div class="icon-btn" data-back><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" ><path d="M9.5 6l6 6-6 6"/></svg></div><div class="t">بياناتك</div><span class="step">خطوة 3 من 3</span></div>
+  <div style="margin-top:8px"><h1 class="h1" style="font-size:22px">مرحلتك العمرية</h1>
+    <p class="sub" style="margin-top:6px">عشان نظبطلك الافتقاد والمحتوى والاجتماعات على مرحلتك.</p></div>
+
+  <div style="display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:22px">
+    
+      <div class="tile" style="height:88px;display:flex;flex-direction:column;justify-content:center;padding:0 18px;position:relative;
+        ">
+        <div style="font-family:'Kufi';font-weight:600;font-size:15px;color:#f7f2e6">ابتدائي</div>
+        <div style="font-size:11px;color:rgba(240,236,226,.45);margin-top:5px">6 – 11 سنة</div>
+        
+      </div>
+      <div class="tile" style="height:88px;display:flex;flex-direction:column;justify-content:center;padding:0 18px;position:relative;
+        ">
+        <div style="font-family:'Kufi';font-weight:600;font-size:15px;color:#f7f2e6">إعدادي</div>
+        <div style="font-size:11px;color:rgba(240,236,226,.45);margin-top:5px">12 – 14 سنة</div>
+        
+      </div>
+      <div class="tile" style="height:88px;display:flex;flex-direction:column;justify-content:center;padding:0 18px;position:relative;
+        ">
+        <div style="font-family:'Kufi';font-weight:600;font-size:15px;color:#f7f2e6">ثانوي</div>
+        <div style="font-size:11px;color:rgba(240,236,226,.45);margin-top:5px">15 – 17 سنة</div>
+        
+      </div>
+      <div class="tile" style="height:88px;display:flex;flex-direction:column;justify-content:center;padding:0 18px;position:relative;
+        background:linear-gradient(150deg,rgba(240,198,90,.22),rgba(240,198,90,.06));border-color:rgba(240,198,90,.5);box-shadow:0 16px 32px -18px rgba(240,198,90,.7),inset 0 1px 0 rgba(255,240,200,.28)">
+        <div style="font-family:'Kufi';font-weight:600;font-size:15px;color:#ffe4a6">جامعي</div>
+        <div style="font-size:11px;color:rgba(240,236,226,.45);margin-top:5px">18 – 23 سنة</div>
+        <span style="position:absolute;top:14px;left:14px;width:22px;height:22px;border-radius:50%;background:linear-gradient(140deg,#ffe7ae,#e8b747);color:#1b1205;display:flex;align-items:center;justify-content:center"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" ><path d="M5.6 12.4l4.4 4.4L18.4 7.6"/></svg></span>
+      </div>
+      <div class="tile" style="height:76px;grid-column:1 / -1;display:flex;flex-direction:column;justify-content:center;padding:0 18px;position:relative;
+        ">
+        <div style="font-family:'Kufi';font-weight:600;font-size:15px;color:#f7f2e6">خريجين</div>
+        <div style="font-size:11px;color:rgba(240,236,226,.45);margin-top:5px">24+</div>
+        
+      </div>
+  </div>
+
+  <div class="row gap8" style="margin-top:12px;justify-content:center">
+    <span class="dot"></span><span class="tiny">تقدر تغيّرها بعدين من إعدادات حسابك</span>
+  </div>
+
+  <div class="glass" style="margin-top:18px;padding:16px 18px;border-radius:24px">
+    <div class="eyebrow" style="margin-bottom:10px">ملخص الانضمام</div>
+    
+      <div class="row between" style="padding:0 0 0;">
+        <span style="font-size:11.5px;color:rgba(240,236,226,.45)">الكنيسة</span>
+        <span style="font-family:'Kufi';font-size:12.5px;color:#f7f2e6">الملاك ميخائيل</span></div>
+      <div class="row between" style="padding:10px 0 0;border-top:1px solid rgba(255,255,255,.06)">
+        <span style="font-size:11.5px;color:rgba(240,236,226,.45)">الخدمة</span>
+        <span style="font-family:'Kufi';font-size:12.5px;color:#f7f2e6">خدمة الشباب</span></div>
+      <div class="row between" style="padding:10px 0 0;border-top:1px solid rgba(255,255,255,.06)">
+        <span style="font-size:11.5px;color:rgba(240,236,226,.45)">مرحلتك</span>
+        <span style="font-family:'Kufi';font-size:12.5px;color:#f7f2e6">جامعي</span></div>
+  </div>
+
+  <div style="margin-top:auto;margin-bottom:34px"><button class="btn btn-gold" data-go="pending">كمّل</button></div></div><div class="homebar"></div><div class="veil"></div></section>
+<section class="screen" id="s-07-pending" data-id="07-pending">
+<div class="orb orb1"></div><div class="orb orb2"></div><div class="orb orb3"></div>
+<div class="sbar"><span>9:41</span><span class="sicons">
+  <svg width="17" height="11" viewBox="0 0 17 11" fill="currentColor"><rect x="0" y="7" width="3" height="4" rx="1.2"/><rect x="4.6" y="5" width="3" height="6" rx="1.2"/><rect x="9.2" y="2.6" width="3" height="8.4" rx="1.2"/><rect x="13.8" y="0" width="3" height="11" rx="1.2" opacity=".35"/></svg>
+  <svg width="16" height="11" viewBox="0 0 16 11" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><path d="M1.2 3.6a10 10 0 0 1 13.6 0"/><path d="M3.8 6.4a6.2 6.2 0 0 1 8.4 0"/><circle cx="8" cy="9.4" r=".9" fill="currentColor" stroke="none"/></svg>
+  <svg width="24" height="11" viewBox="0 0 24 11" fill="none"><rect x=".7" y=".7" width="19.6" height="9.6" rx="3" stroke="currentColor" stroke-opacity=".5" stroke-width="1.2"/><rect x="2.4" y="2.4" width="14" height="6.2" rx="1.8" fill="currentColor"/><path d="M22 4.2v2.6a2.2 2.2 0 0 0 0-2.6Z" fill="currentColor" fill-opacity=".5"/></svg>
+</span></div><div class="body">
+  <div class="navtop"><div class="icon-btn" data-back><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" ><path d="M9.5 6l6 6-6 6"/></svg></div><div class="t">حالة الطلب</div></div>
+
+  <div class="col" style="align-items:center;margin-top:26px">
+    <div style="position:relative;width:118px;height:118px;border-radius:50%;display:flex;align-items:center;justify-content:center;
+      background:conic-gradient(#f0c65a 0deg 246deg,rgba(255,255,255,.09) 246deg 360deg);
+      box-shadow:0 0 50px -12px rgba(240,198,90,.65)">
+      <div style="width:98px;height:98px;border-radius:50%;background:linear-gradient(160deg,#14202f,#0d1420);display:flex;align-items:center;justify-content:center;color:#f0c65a">
+        <svg width="38" height="38" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" ><circle cx="12" cy="12" r="8.4"/><path d="M12 7.4V12l3.1 2"/></svg>
+      </div>
+    </div>
+    <h1 class="h1" style="margin-top:22px;text-align:center;font-size:24px">طلبك تحت المراجعة</h1>
+    <p class="sub" style="text-align:center;max-width:280px">أمين خدمة الشباب في كنيسة الملاك ميخائيل بيراجع طلبك. عادةً بياخد أقل من 24 ساعة.</p>
+  </div>
+
+  <div class="glass" style="margin-top:22px;padding:18px 18px 8px">
+    
+      <div class="row gap12" style="align-items:flex-start;padding-bottom:16px">
+        <div class="col" style="align-items:center;width:26px">
+          <div style="width:20px;height:20px;border-radius:50%;display:flex;align-items:center;justify-content:center;flex-shrink:0;
+            background:rgba(240,198,90,.9);color:#1b1205">
+            <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" ><path d="M5.6 12.4l4.4 4.4L18.4 7.6"/></svg></div>
+          <div style="width:1px;height:22px;margin-top:5px;background:rgba(255,255,255,.10)"></div>
+        </div>
+        <div style="flex:1;padding-top:1px"><div style="font-family:'Kufi';font-size:12.5px;font-weight:600;color:#f7f2e6">تم إرسال الطلب</div>
+          <div style="font-size:11px;color:rgba(240,236,226,.42);margin-top:3px">بياناتك وصلت للخدمة</div></div>
+      </div>
+      <div class="row gap12" style="align-items:flex-start;padding-bottom:16px">
+        <div class="col" style="align-items:center;width:26px">
+          <div style="width:22px;height:22px;border-radius:50%;display:flex;align-items:center;justify-content:center;flex-shrink:0;
+            background:rgba(240,198,90,.16);border:1px solid rgba(240,198,90,.65);color:#f0c65a">
+            <span class="dot"></span></div>
+          <div style="width:1px;height:22px;margin-top:5px;background:rgba(255,255,255,.10)"></div>
+        </div>
+        <div style="flex:1;padding-top:1px"><div style="font-family:'Kufi';font-size:12.5px;font-weight:600;color:#f7f2e6">في انتظار موافقة أمين الخدمة</div>
+          <div style="font-size:11px;color:rgba(240,236,226,.42);margin-top:3px">بيتأكد إنك من المخدومين</div></div>
+      </div>
+      <div class="row gap12" style="align-items:flex-start;padding-bottom:10px">
+        <div class="col" style="align-items:center;width:26px">
+          <div style="width:20px;height:20px;border-radius:50%;display:flex;align-items:center;justify-content:center;flex-shrink:0;
+            background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.12);color:transparent">
+            </div>
+          
+        </div>
+        <div style="flex:1;padding-top:1px"><div style="font-family:'Kufi';font-size:12.5px;font-weight:600;color:rgba(246,241,230,.45)">هتنضم للخدمة</div>
+          <div style="font-size:11px;color:rgba(240,236,226,.42);margin-top:3px">تفتح لك شاشة المخدوم</div></div>
+      </div>
+  </div>
+
+  <div class="row between" style="margin-top:14px;padding:15px 18px;border-radius:22px;background:rgba(255,255,255,.045);border:1px solid rgba(255,255,255,.08)">
+    <div class="row gap10"><span style="color:#f0c65a;display:flex"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" ><path d="M6.6 10.2a5.4 5.4 0 0 1 10.8 0c0 3.9 1.5 5.1 1.5 5.1H5.1s1.5-1.2 1.5-5.1Z"/><path d="M10.1 18.4a2 2 0 0 0 3.8 0"/></svg></span>
+      <div><div style="font-family:'Kufi';font-size:12.5px">إشعاري أول ما يتم القبول</div>
+        <div class="tiny" style="margin-top:2px">إشعار على الموبايل</div></div></div>
+    <div class="sw"><i></i></div>
+  </div>
+
+  <div style="margin-top:auto;margin-bottom:34px" class="col gap10">
+    <button class="btn btn-gold" data-go="home">محاكاة الموافقة (نسخة تجريبية)</button>
+    <button class="btn btn-ghost" data-go="home">الرجوع للرئيسية</button>
+    <button class="btn-text">إلغاء الطلب</button>
+  </div></div><div class="homebar"></div><div class="veil"></div></section>
+<section class="screen" id="s-08-member-home" data-id="08-member-home">
+<div class="orb orb1"></div><div class="orb orb2"></div><div class="orb orb3"></div>
+<div class="sbar"><span>9:41</span><span class="sicons">
+  <svg width="17" height="11" viewBox="0 0 17 11" fill="currentColor"><rect x="0" y="7" width="3" height="4" rx="1.2"/><rect x="4.6" y="5" width="3" height="6" rx="1.2"/><rect x="9.2" y="2.6" width="3" height="8.4" rx="1.2"/><rect x="13.8" y="0" width="3" height="11" rx="1.2" opacity=".35"/></svg>
+  <svg width="16" height="11" viewBox="0 0 16 11" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><path d="M1.2 3.6a10 10 0 0 1 13.6 0"/><path d="M3.8 6.4a6.2 6.2 0 0 1 8.4 0"/><circle cx="8" cy="9.4" r=".9" fill="currentColor" stroke="none"/></svg>
+  <svg width="24" height="11" viewBox="0 0 24 11" fill="none"><rect x=".7" y=".7" width="19.6" height="9.6" rx="3" stroke="currentColor" stroke-opacity=".5" stroke-width="1.2"/><rect x="2.4" y="2.4" width="14" height="6.2" rx="1.8" fill="currentColor"/><path d="M22 4.2v2.6a2.2 2.2 0 0 0 0-2.6Z" fill="currentColor" fill-opacity=".5"/></svg>
+</span></div><div class="body">
+  <div class="row between" style="margin-top:2px">
+    <div class="row gap12"><div class="av">م</div>
+      <div><div style="font-size:11.5px;color:rgba(240,236,226,.5)">مساء الخير</div>
+        <div style="font-family:'Kufi';font-weight:600;font-size:15.5px">مينا منير</div></div></div>
+    <div class="row gap8">
+      <div class="icon-btn" data-go="priest" style="width:38px;height:38px;border-color:rgba(240,198,90,.42);color:#ffe4a6;background:rgba(240,198,90,.12)"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" ><rect x="4.2" y="4.2" width="6.8" height="6.8" rx="3.2"/><rect x="13" y="4.2" width="6.8" height="6.8" rx="3.2"/><rect x="4.2" y="13" width="6.8" height="6.8" rx="3.2"/><rect x="13" y="13" width="6.8" height="6.8" rx="3.2"/></svg></div>
+      <div class="icon-btn" style="position:relative"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" ><path d="M6.6 10.2a5.4 5.4 0 0 1 10.8 0c0 3.9 1.5 5.1 1.5 5.1H5.1s1.5-1.2 1.5-5.1Z"/><path d="M10.1 18.4a2 2 0 0 0 3.8 0"/></svg>
+      <span style="position:absolute;top:9px;right:10px;width:7px;height:7px;border-radius:50%;background:#f0c65a;box-shadow:0 0 8px #f0c65a"></span></div>
+    </div>
+  </div>
+  <div class="row gap8" style="margin-top:10px">
+    <span class="chip chip-soft"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" ><path d="M12 2.6v3.1M10.4 4.15h3.2"/><path d="M4.6 21v-9.4L12 6.4l7.4 5.2V21"/><path d="M9.4 21v-4.3a2.6 2.6 0 0 1 5.2 0V21"/></svg> الملاك ميخائيل</span>
+    <span class="chip">خدمة الشباب</span>
+  </div>
+
+  <div class="glass-gold" style="margin-top:12px;padding:15px;border-radius:26px">
+    <div class="row between"><span class="eyebrow">الاجتماع الجاي</span><span class="chip chip-gold" style="height:26px;font-size:10.5px">بعد يومين</span></div>
+    <div class="row between" style="margin-top:10px;align-items:flex-end">
+      <div><div class="h2" style="font-size:16.5px">الاجتماع الأسبوعي</div>
+        <div class="row gap14" style="margin-top:9px;font-size:12px;color:rgba(246,241,230,.7)">
+          <span class="row gap6"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" ><rect x="4" y="5.4" width="16" height="15.2" rx="5.4"/><path d="M8.2 3.4v4M15.8 3.4v4M4 10.6h16"/></svg> الجمعة · 7:30 م</span>
+          <span class="row gap6"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" ><path d="M12 20.8s6-5.5 6-9.9a6 6 0 1 0-12 0c0 4.4 6 9.9 6 9.9Z"/><circle cx="12" cy="10.8" r="2.3"/></svg> قاعة الكنيسة</span></div></div>
+      <div class="icon-btn" style="width:40px;height:40px;background:rgba(240,198,90,.16);border-color:rgba(240,198,90,.35);color:#ffe4a6"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" ><path d="M12 6.2v11.6M6.2 12h11.6"/></svg></div>
+    </div>
+  </div>
+
+  <div class="row" style="margin-top:12px;justify-content:space-between">
+    
+      <div class="col" style="align-items:center;gap:8px;width:78px">
+        <div style="width:50px;height:50px;border-radius:50%;display:flex;align-items:center;justify-content:center;
+          background:linear-gradient(155deg,rgba(255,255,255,.10),rgba(255,255,255,.03));border:1px solid rgba(255,255,255,.12);color:#ffe4a6;
+          box-shadow:inset 0 1px 0 rgba(255,255,255,.14),0 12px 24px -16px #000"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" ><path d="M12 20.1s-7.1-4.4-7.1-9.2A4.1 4.1 0 0 1 12 8.2a4.1 4.1 0 0 1 7.1 2.7c0 4.8-7.1 9.2-7.1 9.2Z"/></svg></div>
+        <span style="font-family:'Kufi';font-size:10.5px;color:rgba(246,241,230,.7)">افتقادي</span></div>
+      <div class="col" style="align-items:center;gap:8px;width:78px">
+        <div style="width:50px;height:50px;border-radius:50%;display:flex;align-items:center;justify-content:center;
+          background:linear-gradient(155deg,rgba(255,255,255,.10),rgba(255,255,255,.03));border:1px solid rgba(255,255,255,.12);color:#ffe4a6;
+          box-shadow:inset 0 1px 0 rgba(255,255,255,.14),0 12px 24px -16px #000"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" ><path d="M4.4 6.6A2.6 2.6 0 0 1 7 4h12v14H7a2.6 2.6 0 0 0-2.6 2.6V6.6Z"/><path d="M8.4 8.6h6.8"/></svg></div>
+        <span style="font-family:'Kufi';font-size:10.5px;color:rgba(246,241,230,.7)">حجز اعتراف</span></div>
+      <div class="col" style="align-items:center;gap:8px;width:78px">
+        <div style="width:50px;height:50px;border-radius:50%;display:flex;align-items:center;justify-content:center;
+          background:linear-gradient(155deg,rgba(255,255,255,.10),rgba(255,255,255,.03));border:1px solid rgba(255,255,255,.12);color:#ffe4a6;
+          box-shadow:inset 0 1px 0 rgba(255,255,255,.14),0 12px 24px -16px #000"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" ><circle cx="7.4" cy="17.2" r="2.6"/><circle cx="17" cy="15.4" r="2.6"/><path d="M10 17.2V7.6l9.6-1.8v9.6"/></svg></div>
+        <span style="font-family:'Kufi';font-size:10.5px;color:rgba(246,241,230,.7)">الترانيم</span></div>
+      <div class="col" style="align-items:center;gap:8px;width:78px">
+        <div style="width:50px;height:50px;border-radius:50%;display:flex;align-items:center;justify-content:center;
+          background:linear-gradient(155deg,rgba(255,255,255,.10),rgba(255,255,255,.03));border:1px solid rgba(255,255,255,.12);color:#ffe4a6;
+          box-shadow:inset 0 1px 0 rgba(255,255,255,.14),0 12px 24px -16px #000"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" ><path d="M12 4.2l2.4 4.9 5.4.7-4 3.7 1 5.3-4.8-2.8-4.8 2.8 1-5.3-4-3.7 5.4-.7Z"/></svg></div>
+        <span style="font-family:'Kufi';font-size:10.5px;color:rgba(246,241,230,.7)">آية اليوم</span></div>
+  </div>
+
+  <div class="glass" style="margin-top:10px;padding:13px 16px;border-radius:24px">
+    <div class="row between"><span class="eyebrow">آية اليوم</span><span style="color:rgba(240,198,90,.55);display:flex"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" ><path d="M4.4 6.6A2.6 2.6 0 0 1 7 4h12v14H7a2.6 2.6 0 0 0-2.6 2.6V6.6Z"/><path d="M8.4 8.6h6.8"/></svg></span></div>
+    <div style="font-family:'Kufi';font-size:14px;line-height:1.95;color:#fbf7ec;margin-top:8px">سِراجٌ لِرِجْلِي كَلامُكَ وَنُورٌ لِسَبِيلِي</div>
+    <div class="tiny" style="margin-top:6px">مزمور 119: 105 · ترجمة فان دايك</div>
+  </div>
+
+  <div class="row between" style="margin-top:8px;padding:11px 16px;border-radius:22px;background:rgba(255,255,255,.045);border:1px solid rgba(255,255,255,.08)">
+    <div class="row gap10"><span style="width:34px;height:34px;border-radius:50%;display:flex;align-items:center;justify-content:center;background:rgba(240,198,90,.16);border:1px solid rgba(240,198,90,.3);color:#ffe4a6"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" ><path d="M12 20.1s-7.1-4.4-7.1-9.2A4.1 4.1 0 0 1 12 8.2a4.1 4.1 0 0 1 7.1 2.7c0 4.8-7.1 9.2-7.1 9.2Z"/></svg></span>
+      <div><div style="font-family:'Kufi';font-size:12.5px">افتقادك الأسبوعي</div>
+        <div class="tiny" style="margin-top:2px">لسه مستني زيارتك من أمين الخدمة</div></div></div>
+    <span style="font-family:'Kufi';font-size:11px;color:#f0c65a">سجّل</span>
+  </div>
+
+  <div class="glass" style="margin-top:8px;padding:11px 16px;border-radius:22px">
+    <div class="row between"><span class="eyebrow">إعلان الخدمة</span>
+      <span style="font-family:'Kufi';font-size:10px;color:rgba(240,236,226,.4)">منذ ساعتين</span></div>
+    <div class="row gap10" style="margin-top:8px;align-items:flex-start">
+      <span style="color:rgba(240,198,90,.85);display:flex;margin-top:2px"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" ><path d="M6.6 10.2a5.4 5.4 0 0 1 10.8 0c0 3.9 1.5 5.1 1.5 5.1H5.1s1.5-1.2 1.5-5.1Z"/><path d="M10.1 18.4a2 2 0 0 0 3.8 0"/></svg></span>
+      <div style="flex:1"><div style="font-family:'Kufi';font-size:12.5px;line-height:1.7">رحلة الخدمة الشهرية</div>
+        <div style="font-size:11px;color:rgba(240,236,226,.45);margin-top:2px">التجمع 6 صباحًا أمام الكنيسة</div></div>
+    </div>
+  </div>
+
+  <div class="bnav">
+    
+      <div class="it on" data-go="home"><div class="bub"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" ><path d="M4.4 11.2L12 4.6l7.6 6.6V19a1.6 1.6 0 0 1-1.6 1.6H6a1.6 1.6 0 0 1-1.6-1.6v-7.8Z"/></svg></div><span>الرئيسية</span></div>
+      <div class="it " data-go="iftiqad"><div class="bub"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" ><path d="M12 20.1s-7.1-4.4-7.1-9.2A4.1 4.1 0 0 1 12 8.2a4.1 4.1 0 0 1 7.1 2.7c0 4.8-7.1 9.2-7.1 9.2Z"/></svg></div><span>الافتقاد</span></div>
+      <div class="it " data-go="lyrics"><div class="bub"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" ><circle cx="7.4" cy="17.2" r="2.6"/><circle cx="17" cy="15.4" r="2.6"/><path d="M10 17.2V7.6l9.6-1.8v9.6"/></svg></div><span>الترانيم</span></div>
+      <div class="it " data-go="account"><div class="bub"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" ><circle cx="12" cy="8.2" r="3.6"/><path d="M4.8 20c0-3.7 3.2-6 7.2-6s7.2 2.3 7.2 6"/></svg></div><span>حسابي</span></div>
+  </div></div><div class="homebar"></div><div class="veil"></div></section>
+<section class="screen" id="s-09-priest-dashboard" data-id="09-priest-dashboard">
+<div class="orb orb1"></div><div class="orb orb2"></div><div class="orb orb3"></div>
+<div class="sbar"><span>9:41</span><span class="sicons">
+  <svg width="17" height="11" viewBox="0 0 17 11" fill="currentColor"><rect x="0" y="7" width="3" height="4" rx="1.2"/><rect x="4.6" y="5" width="3" height="6" rx="1.2"/><rect x="9.2" y="2.6" width="3" height="8.4" rx="1.2"/><rect x="13.8" y="0" width="3" height="11" rx="1.2" opacity=".35"/></svg>
+  <svg width="16" height="11" viewBox="0 0 16 11" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><path d="M1.2 3.6a10 10 0 0 1 13.6 0"/><path d="M3.8 6.4a6.2 6.2 0 0 1 8.4 0"/><circle cx="8" cy="9.4" r=".9" fill="currentColor" stroke="none"/></svg>
+  <svg width="24" height="11" viewBox="0 0 24 11" fill="none"><rect x=".7" y=".7" width="19.6" height="9.6" rx="3" stroke="currentColor" stroke-opacity=".5" stroke-width="1.2"/><rect x="2.4" y="2.4" width="14" height="6.2" rx="1.8" fill="currentColor"/><path d="M22 4.2v2.6a2.2 2.2 0 0 0 0-2.6Z" fill="currentColor" fill-opacity=".5"/></svg>
+</span></div><div class="body">
+  <div class="row between" style="margin-top:6px">
+    <div class="row gap12"><div class="av" style="width:42px;height:42px">أ</div>
+      <div><div style="font-size:11px;color:rgba(240,236,226,.5)">مركز تحكم الكاهن</div>
+        <div style="font-family:'Kufi';font-weight:600;font-size:14.5px">أبونا ميخائيل</div></div></div>
+    <div class="row gap8"><span class="chip chip-soft" style="height:28px;font-size:10.5px">الملاك ميخائيل</span><div class="icon-btn" style="width:34px;height:34px" data-back><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" ><path d="M9.5 6l6 6-6 6"/></svg></div></div>
+  </div>
+
+  <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:16px">
+    
+      <div class="tile" style="height:74px;padding:12px 14px;display:flex;flex-direction:column;justify-content:center;">
+        <div class="row between"><span style="font-family:'Kufi';font-weight:700;font-size:20px;color:#fbf7ec">124</span>
+          <span style="color:rgba(240,198,90,.75);display:flex"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" ><circle cx="9.2" cy="8.2" r="3.2"/><path d="M3.6 19.2c0-3.1 2.5-5.2 5.6-5.2s5.6 2.1 5.6 5.2"/><path d="M16.2 5.7a3 3 0 0 1 0 5.7"/><path d="M17.6 14.3c2 .6 3.4 2.4 3.4 4.9"/></svg></span></div>
+        <div style="font-size:11px;color:rgba(240,236,226,.5);margin-top:4px">المخدومين</div></div>
+      <div class="tile" style="height:74px;padding:12px 14px;display:flex;flex-direction:column;justify-content:center;">
+        <div class="row between"><span style="font-family:'Kufi';font-weight:700;font-size:20px;color:#fbf7ec">8</span>
+          <span style="color:rgba(240,198,90,.75);display:flex"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" ><path d="M12 3.1L19 6v6c0 4.3-3 7.3-7 8.7C8 19.3 5 16.3 5 12V6l7-2.9Z"/><path d="M9.3 12.1l2 2 3.5-3.9"/></svg></span></div>
+        <div style="font-size:11px;color:rgba(240,236,226,.5);margin-top:4px">أمناء الخدمة</div></div>
+      <div class="tile" style="height:74px;padding:12px 14px;display:flex;flex-direction:column;justify-content:center;background:linear-gradient(150deg,rgba(240,198,90,.20),rgba(240,198,90,.05));border-color:rgba(240,198,90,.42)">
+        <div class="row between"><span style="font-family:'Kufi';font-weight:700;font-size:20px;color:#ffe4a6">3</span>
+          <span style="color:rgba(240,198,90,.75);display:flex"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" ><circle cx="12" cy="12" r="8.4"/><path d="M12 7.4V12l3.1 2"/></svg></span></div>
+        <div style="font-size:11px;color:rgba(240,236,226,.5);margin-top:4px">طلبات معلقة</div></div>
+      <div class="tile" style="height:74px;padding:12px 14px;display:flex;flex-direction:column;justify-content:center;">
+        <div class="row between"><span style="font-family:'Kufi';font-weight:700;font-size:20px;color:#fbf7ec">96</span>
+          <span style="color:rgba(240,198,90,.75);display:flex"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" ><path d="M5.6 12.4l4.4 4.4L18.4 7.6"/></svg></span></div>
+        <div style="font-size:11px;color:rgba(240,236,226,.5);margin-top:4px">حضور الجمعة</div></div>
+  </div>
+
+  <div class="glass" style="margin-top:14px;padding:16px 16px 8px">
+    <div class="row between" style="padding:0 2px 10px"><span class="h2" style="font-size:14px">محتاج قرارك</span>
+      <span style="font-family:'Kufi';font-size:11px;color:#f0c65a">الكل</span></div>
+    
+      <div class="row gap10" style="padding:10px 0;border-top:1px solid rgba(255,255,255,.06)">
+        <div class="av av-soft" style="width:36px;height:36px;font-size:12px;color:#f0c65a">م</div>
+        <div class="grow"><div style="font-family:'Kufi';font-size:12.5px">كيرلس عاطف</div>
+          <div style="font-size:10.5px;color:rgba(240,236,226,.45);margin-top:2px">طلب انضمام لخدمة الشباب</div></div>
+        <div class="row gap6">
+          <span style="width:32px;height:32px;border-radius:50%;display:flex;align-items:center;justify-content:center;background:linear-gradient(140deg,#ffe7ae,#e8b747);color:#1b1205"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" ><path d="M5.6 12.4l4.4 4.4L18.4 7.6"/></svg></span>
+          <span style="width:32px;height:32px;border-radius:50%;display:flex;align-items:center;justify-content:center;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.12);color:rgba(246,241,230,.6)">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M6.5 6.5l11 11M17.5 6.5l-11 11"/></svg></span>
+        </div>
+      </div>
+      <div class="row gap10" style="padding:10px 0;">
+        <div class="av av-soft" style="width:36px;height:36px;font-size:12px;color:#f0c65a">م</div>
+        <div class="grow"><div style="font-family:'Kufi';font-size:12.5px">مريم سمير</div>
+          <div style="font-size:10.5px;color:rgba(240,236,226,.45);margin-top:2px">ترقية لأمين خدمة</div></div>
+        <div class="row gap6">
+          <span style="width:32px;height:32px;border-radius:50%;display:flex;align-items:center;justify-content:center;background:linear-gradient(140deg,#ffe7ae,#e8b747);color:#1b1205"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" ><path d="M5.6 12.4l4.4 4.4L18.4 7.6"/></svg></span>
+          <span style="width:32px;height:32px;border-radius:50%;display:flex;align-items:center;justify-content:center;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.12);color:rgba(246,241,230,.6)">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M6.5 6.5l11 11M17.5 6.5l-11 11"/></svg></span>
+        </div>
+      </div>
+  </div>
+
+  <div style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:10px;margin-top:14px">
+    
+      <div class="tile col" style="height:78px;align-items:center;justify-content:center;gap:8px;padding:0 6px" data-go="servants">
+        <span style="color:#ffe4a6;display:flex"><svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" ><circle cx="10" cy="8.2" r="3.4"/><path d="M3.6 19.4c0-3.4 2.9-5.6 6.4-5.6 1.2 0 2.3.3 3.2.8"/><path d="M17.6 14.2v5M15.1 16.7h5"/></svg></span>
+        <span style="font-family:'Kufi';font-size:9.5px;color:rgba(246,241,230,.72);text-align:center;line-height:1.4">أمناء الخدمة</span></div>
+      <div class="tile col" style="height:78px;align-items:center;justify-content:center;gap:8px;padding:0 6px" >
+        <span style="color:#ffe4a6;display:flex"><svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" ><circle cx="8.4" cy="15.6" r="3.6"/><path d="M11 13L19.6 4.4"/><path d="M16.4 4.6h3.2v3.2"/></svg></span>
+        <span style="font-family:'Kufi';font-size:9.5px;color:rgba(246,241,230,.72);text-align:center;line-height:1.4">أكواد الانضمام</span></div>
+      <div class="tile col" style="height:78px;align-items:center;justify-content:center;gap:8px;padding:0 6px" >
+        <span style="color:#ffe4a6;display:flex"><svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" ><path d="M4.4 8.4V6.6a2 2 0 0 1 2-2h1.8M15.8 4.6h1.8a2 2 0 0 1 2 2v1.8M19.6 15.6v1.8a2 2 0 0 1-2 2h-1.8M8.2 19.4H6.4a2 2 0 0 1-2-2v-1.8"/><path d="M8 12h8"/></svg></span>
+        <span style="font-family:'Kufi';font-size:9.5px;color:rgba(246,241,230,.72);text-align:center;line-height:1.4">الحضور</span></div>
+      <div class="tile col" style="height:78px;align-items:center;justify-content:center;gap:8px;padding:0 6px" >
+        <span style="color:#ffe4a6;display:flex"><svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" ><path d="M12 20.1s-7.1-4.4-7.1-9.2A4.1 4.1 0 0 1 12 8.2a4.1 4.1 0 0 1 7.1 2.7c0 4.8-7.1 9.2-7.1 9.2Z"/></svg></span>
+        <span style="font-family:'Kufi';font-size:9.5px;color:rgba(246,241,230,.72);text-align:center;line-height:1.4">الافتقاد</span></div>
+      <div class="tile col" style="height:78px;align-items:center;justify-content:center;gap:8px;padding:0 6px" >
+        <span style="color:#ffe4a6;display:flex"><svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" ><path d="M4 19.4h16"/><path d="M7.4 19.4v-5.8M12 19.4V8.4M16.6 19.4v-8.6"/></svg></span>
+        <span style="font-family:'Kufi';font-size:9.5px;color:rgba(246,241,230,.72);text-align:center;line-height:1.4">التقارير</span></div>
+      <div class="tile col" style="height:78px;align-items:center;justify-content:center;gap:8px;padding:0 6px" >
+        <span style="color:#ffe4a6;display:flex"><svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" ><circle cx="12" cy="12" r="3"/><path d="M12 3.6v2.2M12 18.2v2.2M5 7.9l1.9 1.1M17.1 15l1.9 1.1M5 16.1l1.9-1.1M17.1 9l1.9-1.1"/></svg></span>
+        <span style="font-family:'Kufi';font-size:9.5px;color:rgba(246,241,230,.72);text-align:center;line-height:1.4">الإعدادات</span></div>
+  </div>
+
+  <div class="bnav">
+    
+      <div class="it on" data-go="priest"><div class="bub"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" ><rect x="4.2" y="4.2" width="6.8" height="6.8" rx="3.2"/><rect x="13" y="4.2" width="6.8" height="6.8" rx="3.2"/><rect x="4.2" y="13" width="6.8" height="6.8" rx="3.2"/><rect x="13" y="13" width="6.8" height="6.8" rx="3.2"/></svg></div><span>التحكم</span></div>
+      <div class="it " data-go="servants"><div class="bub"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" ><circle cx="9.2" cy="8.2" r="3.2"/><path d="M3.6 19.2c0-3.1 2.5-5.2 5.6-5.2s5.6 2.1 5.6 5.2"/><path d="M16.2 5.7a3 3 0 0 1 0 5.7"/><path d="M17.6 14.3c2 .6 3.4 2.4 3.4 4.9"/></svg></div><span>المخدومين</span></div>
+      <div class="it " data-go="priest"><div class="bub"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" ><rect x="4" y="5.4" width="16" height="15.2" rx="5.4"/><path d="M8.2 3.4v4M15.8 3.4v4M4 10.6h16"/></svg></div><span>المواعيد</span></div>
+      <div class="it " data-go="account"><div class="bub"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" ><circle cx="12" cy="8.2" r="3.6"/><path d="M4.8 20c0-3.7 3.2-6 7.2-6s7.2 2.3 7.2 6"/></svg></div><span>حسابي</span></div>
+  </div></div><div class="homebar"></div><div class="veil"></div></section>
+<section class="screen" id="s-10-servants" data-id="10-servants">
+<div class="orb orb1"></div><div class="orb orb2"></div><div class="orb orb3"></div>
+<div class="sbar"><span>9:41</span><span class="sicons">
+  <svg width="17" height="11" viewBox="0 0 17 11" fill="currentColor"><rect x="0" y="7" width="3" height="4" rx="1.2"/><rect x="4.6" y="5" width="3" height="6" rx="1.2"/><rect x="9.2" y="2.6" width="3" height="8.4" rx="1.2"/><rect x="13.8" y="0" width="3" height="11" rx="1.2" opacity=".35"/></svg>
+  <svg width="16" height="11" viewBox="0 0 16 11" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><path d="M1.2 3.6a10 10 0 0 1 13.6 0"/><path d="M3.8 6.4a6.2 6.2 0 0 1 8.4 0"/><circle cx="8" cy="9.4" r=".9" fill="currentColor" stroke="none"/></svg>
+  <svg width="24" height="11" viewBox="0 0 24 11" fill="none"><rect x=".7" y=".7" width="19.6" height="9.6" rx="3" stroke="currentColor" stroke-opacity=".5" stroke-width="1.2"/><rect x="2.4" y="2.4" width="14" height="6.2" rx="1.8" fill="currentColor"/><path d="M22 4.2v2.6a2.2 2.2 0 0 0 0-2.6Z" fill="currentColor" fill-opacity=".5"/></svg>
+</span></div><div class="body">
+  <div class="navtop"><div class="icon-btn" data-back><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" ><path d="M9.5 6l6 6-6 6"/></svg></div><div class="t">أمناء الخدمة</div>
+    <span class="chip chip-soft" style="margin-inline-start:auto;height:28px;font-size:10.5px">8 أمناء</span></div>
+
+  <div class="glass-gold" style="margin-top:14px;padding:14px;display:flex;align-items:center;gap:12px;border-radius:24px">
+    <div class="gbadge" style="width:44px;height:44px"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" ><circle cx="10" cy="8.2" r="3.4"/><path d="M3.6 19.4c0-3.4 2.9-5.6 6.4-5.6 1.2 0 2.3.3 3.2.8"/><path d="M17.6 14.2v5M15.1 16.7h5"/></svg></div>
+    <div class="grow"><div style="font-family:'Kufi';font-size:13px">إضافة أمين خدمة</div>
+      <div style="font-size:11px;color:rgba(246,241,230,.55);margin-top:3px">بدعوة على رقمه، ويوافق عليها</div></div>
+    <span style="width:38px;height:38px;border-radius:50%;display:flex;align-items:center;justify-content:center;background:linear-gradient(140deg,#ffe7ae,#e8b747);color:#1b1205"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" ><path d="M12 6.2v11.6M6.2 12h11.6"/></svg></span>
+  </div>
+
+  <div class="row gap8" style="margin-top:16px">
+    <span class="chip chip-gold">الكل</span><span class="chip">خدمة الشباب</span><span class="chip">ابتدائي</span>
+  </div>
+
+  <div class="col gap8" style="margin-top:12px">
+    
+      <div class="lrow" style="padding:11px 14px;background:linear-gradient(150deg,rgba(240,198,90,.14),rgba(240,198,90,.03));border-color:rgba(240,198,90,.28)">
+        <div class="av " style="width:40px;height:40px;font-size:13px;">م</div>
+        <div class="grow" style="min-width:0">
+          <div style="font-family:'Kufi';font-size:12.5px;font-weight:600">مينا منير</div>
+          <div style="font-size:10.5px;color:rgba(240,236,226,.45);margin-top:3px">خدمة الشباب · مسؤول الافتقاد</div>
+        </div>
+        <div class="col" style="align-items:flex-end;gap:6px">
+          <span class="chip" style="height:24px;font-size:9.5px;padding:0 10px;background:rgba(240,198,90,.14);border-color:rgba(240,198,90,.3);color:#ffe4a6">صلاحية كاملة</span>
+          <span style="color:rgba(246,241,230,.35);display:flex"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" ><circle cx="12" cy="6" r="1.4"/><circle cx="12" cy="12" r="1.4"/><circle cx="12" cy="18" r="1.4"/></svg></span>
+        </div>
+      </div>
+      <div class="lrow" style="padding:11px 14px;">
+        <div class="av av-soft" style="width:40px;height:40px;font-size:13px;color:#f0c65a">ك</div>
+        <div class="grow" style="min-width:0">
+          <div style="font-family:'Kufi';font-size:12.5px;font-weight:600">كيرلس عاطف</div>
+          <div style="font-size:10.5px;color:rgba(240,236,226,.45);margin-top:3px">خدمة الشباب · الحضور</div>
+        </div>
+        <div class="col" style="align-items:flex-end;gap:6px">
+          <span class="chip" style="height:24px;font-size:9.5px;padding:0 10px;">حضور فقط</span>
+          <span style="color:rgba(246,241,230,.35);display:flex"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" ><circle cx="12" cy="6" r="1.4"/><circle cx="12" cy="12" r="1.4"/><circle cx="12" cy="18" r="1.4"/></svg></span>
+        </div>
+      </div>
+      <div class="lrow" style="padding:11px 14px;">
+        <div class="av av-soft" style="width:40px;height:40px;font-size:13px;color:#f0c65a">م</div>
+        <div class="grow" style="min-width:0">
+          <div style="font-family:'Kufi';font-size:12.5px;font-weight:600">مريم سمير</div>
+          <div style="font-size:10.5px;color:rgba(240,236,226,.45);margin-top:3px">ابتدائي · أمينة الخدمة</div>
+        </div>
+        <div class="col" style="align-items:flex-end;gap:6px">
+          <span class="chip" style="height:24px;font-size:9.5px;padding:0 10px;background:rgba(240,198,90,.14);border-color:rgba(240,198,90,.3);color:#ffe4a6">صلاحية كاملة</span>
+          <span style="color:rgba(246,241,230,.35);display:flex"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" ><circle cx="12" cy="6" r="1.4"/><circle cx="12" cy="12" r="1.4"/><circle cx="12" cy="18" r="1.4"/></svg></span>
+        </div>
+      </div>
+      <div class="lrow" style="padding:11px 14px;">
+        <div class="av av-soft" style="width:40px;height:40px;font-size:13px;color:#f0c65a">ب</div>
+        <div class="grow" style="min-width:0">
+          <div style="font-family:'Kufi';font-size:12.5px;font-weight:600">بيشوي فايز</div>
+          <div style="font-size:10.5px;color:rgba(240,236,226,.45);margin-top:3px">خدمة الشباب · الترانيم</div>
+        </div>
+        <div class="col" style="align-items:flex-end;gap:6px">
+          <span class="chip" style="height:24px;font-size:9.5px;padding:0 10px;">حضور فقط</span>
+          <span style="color:rgba(246,241,230,.35);display:flex"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" ><circle cx="12" cy="6" r="1.4"/><circle cx="12" cy="12" r="1.4"/><circle cx="12" cy="18" r="1.4"/></svg></span>
+        </div>
+      </div>
+      <div class="lrow" style="padding:11px 14px;">
+        <div class="av av-soft" style="width:40px;height:40px;font-size:13px;color:#f0c65a">ن</div>
+        <div class="grow" style="min-width:0">
+          <div style="font-family:'Kufi';font-size:12.5px;font-weight:600">نرمين صفوت</div>
+          <div style="font-size:10.5px;color:rgba(240,236,226,.45);margin-top:3px">ابتدائي · مسؤولة الافتقاد</div>
+        </div>
+        <div class="col" style="align-items:flex-end;gap:6px">
+          <span class="chip" style="height:24px;font-size:9.5px;padding:0 10px;background:rgba(240,198,90,.14);border-color:rgba(240,198,90,.3);color:#ffe4a6">صلاحية كاملة</span>
+          <span style="color:rgba(246,241,230,.35);display:flex"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" ><circle cx="12" cy="6" r="1.4"/><circle cx="12" cy="12" r="1.4"/><circle cx="12" cy="18" r="1.4"/></svg></span>
+        </div>
+      </div>
+  </div>
+
+  <div class="row gap10" style="margin-top:10px;padding:12px 14px;border-radius:20px;background:rgba(240,198,90,.09);border:1px solid rgba(240,198,90,.22)">
+    <span style="color:#ffdf9e;display:flex"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" ><circle cx="12" cy="12" r="8.4"/><path d="M12 7.4V12l3.1 2"/></svg></span>
+    <div style="font-size:11px;line-height:1.7;color:rgba(255,236,196,.9);flex:1">دعوة معلقة لـ«أندرو مجدي» — بانتظار موافقته</div>
+    <span style="color:#f0c65a;display:flex"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" ><path d="M19.2 12a7.2 7.2 0 1 1-2.2-5.1"/><path d="M19.6 4.4v4h-4"/></svg></span>
+  </div>
+
+  <div class="glass" data-go="superadmin" style="margin-top:12px;padding:12px 16px;display:flex;align-items:center;gap:10px;border-radius:20px">
+      <span style="color:rgba(240,198,90,.9);display:flex"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" ><path d="M12 4.2l2.4 4.9 5.4.7-4 3.7 1 5.3-4.8-2.8-4.8 2.8 1-5.3-4-3.7 5.4-.7Z"/></svg></span>
+      <span style="font-family:'Kufi';font-size:11.5px;flex:1">لوحة السوبر أدمن — نسخة تجريبية</span>
+      <span style="color:rgba(240,198,90,.8);display:flex"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" ><path d="M14.5 6l-6 6 6 6"/></svg></span>
+    </div>
+    <div class="row gap8" style="margin-top:auto;margin-bottom:20px;justify-content:center">
+    <span style="color:rgba(240,198,90,.65);display:flex"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" ><path d="M12 3.1L19 6v6c0 4.3-3 7.3-7 8.7C8 19.3 5 16.3 5 12V6l7-2.9Z"/><path d="M9.3 12.1l2 2 3.5-3.9"/></svg></span>
+    <span class="tiny">الإضافة متاحة للكاهن أو الشخص المفوض منه</span>
+  </div></div><div class="homebar"></div><div class="veil"></div></section>
+<section class="screen" id="s-11-super-admin" data-id="11-super-admin">
+<div class="orb orb1"></div><div class="orb orb2"></div><div class="orb orb3"></div>
+<div class="sbar"><span>9:41</span><span class="sicons">
+  <svg width="17" height="11" viewBox="0 0 17 11" fill="currentColor"><rect x="0" y="7" width="3" height="4" rx="1.2"/><rect x="4.6" y="5" width="3" height="6" rx="1.2"/><rect x="9.2" y="2.6" width="3" height="8.4" rx="1.2"/><rect x="13.8" y="0" width="3" height="11" rx="1.2" opacity=".35"/></svg>
+  <svg width="16" height="11" viewBox="0 0 16 11" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><path d="M1.2 3.6a10 10 0 0 1 13.6 0"/><path d="M3.8 6.4a6.2 6.2 0 0 1 8.4 0"/><circle cx="8" cy="9.4" r=".9" fill="currentColor" stroke="none"/></svg>
+  <svg width="24" height="11" viewBox="0 0 24 11" fill="none"><rect x=".7" y=".7" width="19.6" height="9.6" rx="3" stroke="currentColor" stroke-opacity=".5" stroke-width="1.2"/><rect x="2.4" y="2.4" width="14" height="6.2" rx="1.8" fill="currentColor"/><path d="M22 4.2v2.6a2.2 2.2 0 0 0 0-2.6Z" fill="currentColor" fill-opacity=".5"/></svg>
+</span></div><div class="body">
+  <div class="row between" style="margin-top:6px">
+    <div class="row gap12"><div class="av" style="width:42px;height:42px;background:linear-gradient(140deg,#ffe7ae,#c8972e)">م</div>
+      <div><div style="font-size:11px;color:rgba(240,236,226,.5)">لوحة المنصة</div>
+        <div style="font-family:'Kufi';font-weight:600;font-size:14.5px">سوبر أدمن</div></div></div>
+    <div class="row gap8"><span class="chip chip-gold" style="height:28px;font-size:10.5px"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" ><path d="M12 4.2l2.4 4.9 5.4.7-4 3.7 1 5.3-4.8-2.8-4.8 2.8 1-5.3-4-3.7 5.4-.7Z"/></svg> بي جوري</span><div class="icon-btn" style="width:34px;height:34px" data-back><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" ><path d="M9.5 6l6 6-6 6"/></svg></div></div>
+  </div>
+
+  <div style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:10px;margin-top:16px">
+    
+      <div class="tile col" style="height:74px;align-items:center;justify-content:center;gap:3px;">
+        <span style="font-family:'Kufi';font-weight:700;font-size:19px;color:#fbf7ec">14</span>
+        <span style="font-size:10px;color:rgba(240,236,226,.5)">كنيسة</span></div>
+      <div class="tile col" style="height:74px;align-items:center;justify-content:center;gap:3px;">
+        <span style="font-family:'Kufi';font-weight:700;font-size:19px;color:#fbf7ec">3,240</span>
+        <span style="font-size:10px;color:rgba(240,236,226,.5)">مستخدم</span></div>
+      <div class="tile col" style="height:74px;align-items:center;justify-content:center;gap:3px;background:linear-gradient(150deg,rgba(240,198,90,.20),rgba(240,198,90,.05));border-color:rgba(240,198,90,.42)">
+        <span style="font-family:'Kufi';font-weight:700;font-size:19px;color:#ffe4a6">5</span>
+        <span style="font-size:10px;color:rgba(240,236,226,.5)">طلب كنيسة</span></div>
+  </div>
+
+  <div class="glass" style="margin-top:14px;padding:16px 16px 6px">
+    <div class="row between" style="padding:0 2px 8px"><span class="h2" style="font-size:14px">طلبات إنشاء كنائس</span>
+      <span style="font-family:'Kufi';font-size:11px;color:#f0c65a">3 جديدة</span></div>
+    
+      <div style="padding:11px 0;border-top:1px solid rgba(255,255,255,.06)">
+        <div class="row gap10">
+          <div class="gbadge" style="width:34px;height:34px;background:rgba(255,255,255,.07);border-color:rgba(255,255,255,.14);color:#f6f1e6"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" ><path d="M12 2.6v3.1M10.4 4.15h3.2"/><path d="M4.6 21v-9.4L12 6.4l7.4 5.2V21"/><path d="M9.4 21v-4.3a2.6 2.6 0 0 1 5.2 0V21"/></svg></div>
+          <div class="grow"><div style="font-family:'Kufi';font-size:12.5px">كنيسة العذراء مريم</div>
+            <div style="font-size:10.5px;color:rgba(240,236,226,.45);margin-top:2px">أرض الصف · أبونا بيشوي</div></div>
+          <span style="display:inline-flex;align-items:center;justify-content:center;height:32px;padding:0 16px;border-radius:999px;
+            background:linear-gradient(135deg,#ffe7ae,#f0c65a 50%,#c8972e);color:#1b1205;font-family:'Kufi';font-weight:700;font-size:11px;
+            box-shadow:0 10px 22px -12px rgba(240,198,90,.9)">قبول</span>
+          <span style="width:32px;height:32px;border-radius:50%;display:flex;align-items:center;justify-content:center;
+            background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.10);color:rgba(246,241,230,.5)">
+            <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M6.5 6.5l11 11M17.5 6.5l-11 11"/></svg></span>
+        </div>
+      </div>
+      <div style="padding:11px 0;">
+        <div class="row gap10">
+          <div class="gbadge" style="width:34px;height:34px;background:rgba(255,255,255,.07);border-color:rgba(255,255,255,.14);color:#f6f1e6"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" ><path d="M12 2.6v3.1M10.4 4.15h3.2"/><path d="M4.6 21v-9.4L12 6.4l7.4 5.2V21"/><path d="M9.4 21v-4.3a2.6 2.6 0 0 1 5.2 0V21"/></svg></div>
+          <div class="grow"><div style="font-family:'Kufi';font-size:12.5px">كنيسة مار جرجس</div>
+            <div style="font-size:10.5px;color:rgba(240,236,226,.45);margin-top:2px">المنيا · أبونا مينا</div></div>
+          <span style="display:inline-flex;align-items:center;justify-content:center;height:32px;padding:0 16px;border-radius:999px;
+            background:linear-gradient(135deg,#ffe7ae,#f0c65a 50%,#c8972e);color:#1b1205;font-family:'Kufi';font-weight:700;font-size:11px;
+            box-shadow:0 10px 22px -12px rgba(240,198,90,.9)">قبول</span>
+          <span style="width:32px;height:32px;border-radius:50%;display:flex;align-items:center;justify-content:center;
+            background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.10);color:rgba(246,241,230,.5)">
+            <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M6.5 6.5l11 11M17.5 6.5l-11 11"/></svg></span>
+        </div>
+      </div>
+  </div>
+
+  <div class="col gap8" style="margin-top:14px">
+    <div class="row between" style="padding:0 2px"><span class="h2" style="font-size:14px">الكنائس</span>
+      <span style="font-family:'Kufi';font-size:11px;color:rgba(246,241,230,.45)">الأحدث</span></div>
+    
+      <div class="lrow" style="padding:11px 14px">
+        <div class="av av-soft" style="width:34px;height:34px;color:#f0c65a;font-size:12px"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" ><path d="M12 2.6v3.1M10.4 4.15h3.2"/><path d="M4.6 21v-9.4L12 6.4l7.4 5.2V21"/><path d="M9.4 21v-4.3a2.6 2.6 0 0 1 5.2 0V21"/></svg></div>
+        <div class="grow"><div style="font-family:'Kufi';font-size:12px">الملاك ميخائيل</div>
+          <div style="font-size:10.5px;color:rgba(240,236,226,.45);margin-top:2px">124 مخدوم</div></div>
+        <span class="chip" style="height:24px;font-size:9.5px;padding:0 10px;background:rgba(240,198,90,.12);border-color:rgba(240,198,90,.3);color:#ffe4a6">نشطة</span>
+      </div>
+      <div class="lrow" style="padding:11px 14px">
+        <div class="av av-soft" style="width:34px;height:34px;color:#f0c65a;font-size:12px"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" ><path d="M12 2.6v3.1M10.4 4.15h3.2"/><path d="M4.6 21v-9.4L12 6.4l7.4 5.2V21"/><path d="M9.4 21v-4.3a2.6 2.6 0 0 1 5.2 0V21"/></svg></div>
+        <div class="grow"><div style="font-family:'Kufi';font-size:12px">العذراء مريم</div>
+          <div style="font-size:10.5px;color:rgba(240,236,226,.45);margin-top:2px">86 مخدوم</div></div>
+        <span class="chip" style="height:24px;font-size:9.5px;padding:0 10px;background:rgba(240,198,90,.12);border-color:rgba(240,198,90,.3);color:#ffe4a6">نشطة</span>
+      </div>
+      <div class="lrow" style="padding:11px 14px">
+        <div class="av av-soft" style="width:34px;height:34px;color:#f0c65a;font-size:12px"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" ><path d="M12 2.6v3.1M10.4 4.15h3.2"/><path d="M4.6 21v-9.4L12 6.4l7.4 5.2V21"/><path d="M9.4 21v-4.3a2.6 2.6 0 0 1 5.2 0V21"/></svg></div>
+        <div class="grow"><div style="font-family:'Kufi';font-size:12px">مار جرجس</div>
+          <div style="font-size:10.5px;color:rgba(240,236,226,.45);margin-top:2px">—</div></div>
+        <span class="chip" style="height:24px;font-size:9.5px;padding:0 10px;color:rgba(246,241,230,.45)">موقوفة</span>
+      </div>
+  </div>
+
+  <div class="bnav" style="height:66px">
+    
+      <div class="it on" data-go="superadmin"><div class="bub"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" ><rect x="4.2" y="4.2" width="6.8" height="6.8" rx="3.2"/><rect x="13" y="4.2" width="6.8" height="6.8" rx="3.2"/><rect x="4.2" y="13" width="6.8" height="6.8" rx="3.2"/><rect x="13" y="13" width="6.8" height="6.8" rx="3.2"/></svg></div><span>الكنائس</span></div>
+      <div class="it " data-go="superadmin"><div class="bub"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" ><circle cx="9.2" cy="8.2" r="3.2"/><path d="M3.6 19.2c0-3.1 2.5-5.2 5.6-5.2s5.6 2.1 5.6 5.2"/><path d="M16.2 5.7a3 3 0 0 1 0 5.7"/><path d="M17.6 14.3c2 .6 3.4 2.4 3.4 4.9"/></svg></div><span>المستخدمين</span></div>
+      <div class="it " data-go="superadmin"><div class="bub"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" ><path d="M4 19.4h16"/><path d="M7.4 19.4v-5.8M12 19.4V8.4M16.6 19.4v-8.6"/></svg></div><span>السجل</span></div>
+      <div class="it " data-go="account"><div class="bub"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" ><circle cx="12" cy="12" r="3"/><path d="M12 3.6v2.2M12 18.2v2.2M5 7.9l1.9 1.1M17.1 15l1.9 1.1M5 16.1l1.9-1.1M17.1 9l1.9-1.1"/></svg></div><span>الإعدادات</span></div>
+  </div></div><div class="homebar"></div><div class="veil"></div></section>
+<section class="screen" id="s-lyrics" data-id="lyrics">
+<div class="orb orb1"></div><div class="orb orb2"></div><div class="orb orb3"></div>
+<div class="sbar"><span>9:41</span><span class="sicons">
+  <svg width="17" height="11" viewBox="0 0 17 11" fill="currentColor"><rect x="0" y="7" width="3" height="4" rx="1.2"/><rect x="4.6" y="5" width="3" height="6" rx="1.2"/><rect x="9.2" y="2.6" width="3" height="8.4" rx="1.2"/><rect x="13.8" y="0" width="3" height="11" rx="1.2" opacity=".35"/></svg>
+  <svg width="16" height="11" viewBox="0 0 16 11" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><path d="M1.2 3.6a10 10 0 0 1 13.6 0"/><path d="M3.8 6.4a6.2 6.2 0 0 1 8.4 0"/><circle cx="8" cy="9.4" r=".9" fill="currentColor" stroke="none"/></svg>
+  <svg width="24" height="11" viewBox="0 0 24 11" fill="none"><rect x=".7" y=".7" width="19.6" height="9.6" rx="3" stroke="currentColor" stroke-opacity=".5" stroke-width="1.2"/><rect x="2.4" y="2.4" width="14" height="6.2" rx="1.8" fill="currentColor"/><path d="M22 4.2v2.6a2.2 2.2 0 0 0 0-2.6Z" fill="currentColor" fill-opacity=".5"/></svg>
+</span></div><div class="body">
+  <div class="row between" style="margin-top:6px">
+    <div><div style="font-size:11px;color:rgba(240,236,226,.5)">مكتبة الخدمة</div>
+      <div style="font-family:'Kufi';font-weight:600;font-size:19px">الترانيم</div></div>
+    <span class="chip chip-soft">391 ترنيمة</span>
+  </div>
+  <div class="field" style="height:52px;margin-top:14px"><span class="fi"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" ><path d="M4.4 6.6A2.6 2.6 0 0 1 7 4h12v14H7a2.6 2.6 0 0 0-2.6 2.6V6.6Z"/><path d="M8.4 8.6h6.8"/></svg></span><span class="ph">دوّر على ترنيمة</span></div>
+  <div class="col gap8" style="margin-top:14px">
+    <div class="lrow" style="padding:13px 15px">
+        <div class="av av-soft" style="width:36px;height:36px;color:#f0c65a"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" ><circle cx="7.4" cy="17.2" r="2.6"/><circle cx="17" cy="15.4" r="2.6"/><path d="M10 17.2V7.6l9.6-1.8v9.6"/></svg></div>
+        <div class="grow"><div style="font-family:'Kufi';font-size:12.5px">يا ملاك ميخائيل</div>
+          <div style="font-size:10.5px;color:rgba(240,236,226,.45);margin-top:3px">يا ملاك ميخائيل قائد الأجناد</div></div>
+        <span style="color:rgba(246,241,230,.35);display:flex"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" ><path d="M14.5 6l-6 6 6 6"/></svg></span></div><div class="lrow" style="padding:13px 15px">
+        <div class="av av-soft" style="width:36px;height:36px;color:#f0c65a"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" ><circle cx="7.4" cy="17.2" r="2.6"/><circle cx="17" cy="15.4" r="2.6"/><path d="M10 17.2V7.6l9.6-1.8v9.6"/></svg></div>
+        <div class="grow"><div style="font-family:'Kufi';font-size:12.5px">تعظم يا نفسي الرب</div>
+          <div style="font-size:10.5px;color:rgba(240,236,226,.45);margin-top:3px">تعظم يا نفسي الرب وتبارك اسمه</div></div>
+        <span style="color:rgba(246,241,230,.35);display:flex"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" ><path d="M14.5 6l-6 6 6 6"/></svg></span></div><div class="lrow" style="padding:13px 15px">
+        <div class="av av-soft" style="width:36px;height:36px;color:#f0c65a"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" ><circle cx="7.4" cy="17.2" r="2.6"/><circle cx="17" cy="15.4" r="2.6"/><path d="M10 17.2V7.6l9.6-1.8v9.6"/></svg></div>
+        <div class="grow"><div style="font-family:'Kufi';font-size:12.5px">أبانا الذي في السموات</div>
+          <div style="font-size:10.5px;color:rgba(240,236,226,.45);margin-top:3px">أبانا الذي في السموات ليتقدس اسمك</div></div>
+        <span style="color:rgba(246,241,230,.35);display:flex"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" ><path d="M14.5 6l-6 6 6 6"/></svg></span></div><div class="lrow" style="padding:13px 15px">
+        <div class="av av-soft" style="width:36px;height:36px;color:#f0c65a"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" ><circle cx="7.4" cy="17.2" r="2.6"/><circle cx="17" cy="15.4" r="2.6"/><path d="M10 17.2V7.6l9.6-1.8v9.6"/></svg></div>
+        <div class="grow"><div style="font-family:'Kufi';font-size:12.5px">لك القوة والمجد</div>
+          <div style="font-size:10.5px;color:rgba(240,236,226,.45);margin-top:3px">لك القوة والمجد يا رب</div></div>
+        <span style="color:rgba(246,241,230,.35);display:flex"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" ><path d="M14.5 6l-6 6 6 6"/></svg></span></div>
+  </div>
+  <div class="bnav">
+  <div class="it " data-go="home"><div class="bub"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" ><path d="M4.4 11.2L12 4.6l7.6 6.6V19a1.6 1.6 0 0 1-1.6 1.6H6a1.6 1.6 0 0 1-1.6-1.6v-7.8Z"/></svg></div><span>الرئيسية</span></div><div class="it " data-go="iftiqad"><div class="bub"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" ><path d="M12 20.1s-7.1-4.4-7.1-9.2A4.1 4.1 0 0 1 12 8.2a4.1 4.1 0 0 1 7.1 2.7c0 4.8-7.1 9.2-7.1 9.2Z"/></svg></div><span>الافتقاد</span></div><div class="it on" data-go="lyrics"><div class="bub"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" ><circle cx="7.4" cy="17.2" r="2.6"/><circle cx="17" cy="15.4" r="2.6"/><path d="M10 17.2V7.6l9.6-1.8v9.6"/></svg></div><span>الترانيم</span></div><div class="it " data-go="account"><div class="bub"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" ><circle cx="12" cy="8.2" r="3.6"/><path d="M4.8 20c0-3.7 3.2-6 7.2-6s7.2 2.3 7.2 6"/></svg></div><span>حسابي</span></div>
+</div></div><div class="homebar"></div><div class="veil"></div></section>
+<section class="screen" id="s-iftiqad" data-id="iftiqad">
+<div class="orb orb1"></div><div class="orb orb2"></div><div class="orb orb3"></div>
+<div class="sbar"><span>9:41</span><span class="sicons">
+  <svg width="17" height="11" viewBox="0 0 17 11" fill="currentColor"><rect x="0" y="7" width="3" height="4" rx="1.2"/><rect x="4.6" y="5" width="3" height="6" rx="1.2"/><rect x="9.2" y="2.6" width="3" height="8.4" rx="1.2"/><rect x="13.8" y="0" width="3" height="11" rx="1.2" opacity=".35"/></svg>
+  <svg width="16" height="11" viewBox="0 0 16 11" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><path d="M1.2 3.6a10 10 0 0 1 13.6 0"/><path d="M3.8 6.4a6.2 6.2 0 0 1 8.4 0"/><circle cx="8" cy="9.4" r=".9" fill="currentColor" stroke="none"/></svg>
+  <svg width="24" height="11" viewBox="0 0 24 11" fill="none"><rect x=".7" y=".7" width="19.6" height="9.6" rx="3" stroke="currentColor" stroke-opacity=".5" stroke-width="1.2"/><rect x="2.4" y="2.4" width="14" height="6.2" rx="1.8" fill="currentColor"/><path d="M22 4.2v2.6a2.2 2.2 0 0 0 0-2.6Z" fill="currentColor" fill-opacity=".5"/></svg>
+</span></div><div class="body">
+  <div class="row between" style="margin-top:6px">
+    <div><div style="font-size:11px;color:rgba(240,236,226,.5)">متابعة الخدمة</div>
+      <div style="font-family:'Kufi';font-weight:600;font-size:19px">افتقادي</div></div>
+    <span class="chip chip-gold">هذا الأسبوع</span>
+  </div>
+  <div class="glass-gold" style="margin-top:14px;padding:18px;border-radius:26px">
+    <div class="eyebrow">حالة الافتقاد</div>
+    <div class="h2" style="margin-top:8px;font-size:16px">لسه مستني زيارتك</div>
+    <div class="sub" style="font-size:12px">أمين خدمتك هيزورك أو يكلمك خلال الأسبوع.</div>
+    <button class="btn btn-gold" style="height:46px;font-size:13px;margin-top:14px">اطلب افتقاد</button>
+  </div>
+  <div class="h2" style="font-size:14px;margin:16px 2px 10px">سجل الافتقاد</div>
+  <div class="col gap8">
+    <div class="lrow" style="padding:12px 15px">
+        <div class="av av-soft" style="width:34px;height:34px;color:#f0c65a"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" ><path d="M12 20.1s-7.1-4.4-7.1-9.2A4.1 4.1 0 0 1 12 8.2a4.1 4.1 0 0 1 7.1 2.7c0 4.8-7.1 9.2-7.1 9.2Z"/></svg></div>
+        <div class="grow"><div style="font-family:'Kufi';font-size:12px">الجمعة اللي فاتت</div>
+          <div style="font-size:10.5px;color:rgba(240,236,226,.45);margin-top:2px">بواسطة كيرلس عاطف</div></div>
+        <span class="chip" style="height:24px;font-size:9.5px">تم</span></div><div class="lrow" style="padding:12px 15px">
+        <div class="av av-soft" style="width:34px;height:34px;color:#f0c65a"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" ><path d="M12 20.1s-7.1-4.4-7.1-9.2A4.1 4.1 0 0 1 12 8.2a4.1 4.1 0 0 1 7.1 2.7c0 4.8-7.1 9.2-7.1 9.2Z"/></svg></div>
+        <div class="grow"><div style="font-family:'Kufi';font-size:12px">27 نوفمبر</div>
+          <div style="font-size:10.5px;color:rgba(240,236,226,.45);margin-top:2px">بواسطة مريم سمير</div></div>
+        <span class="chip" style="height:24px;font-size:9.5px">تم</span></div><div class="lrow" style="padding:12px 15px">
+        <div class="av av-soft" style="width:34px;height:34px;color:#f0c65a"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" ><path d="M12 20.1s-7.1-4.4-7.1-9.2A4.1 4.1 0 0 1 12 8.2a4.1 4.1 0 0 1 7.1 2.7c0 4.8-7.1 9.2-7.1 9.2Z"/></svg></div>
+        <div class="grow"><div style="font-family:'Kufi';font-size:12px">20 نوفمبر</div>
+          <div style="font-size:10.5px;color:rgba(240,236,226,.45);margin-top:2px">بواسطة كيرلس عاطف</div></div>
+        <span class="chip" style="height:24px;font-size:9.5px">تم</span></div>
+  </div>
+  <div class="bnav">
+  <div class="it " data-go="home"><div class="bub"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" ><path d="M4.4 11.2L12 4.6l7.6 6.6V19a1.6 1.6 0 0 1-1.6 1.6H6a1.6 1.6 0 0 1-1.6-1.6v-7.8Z"/></svg></div><span>الرئيسية</span></div><div class="it on" data-go="iftiqad"><div class="bub"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" ><path d="M12 20.1s-7.1-4.4-7.1-9.2A4.1 4.1 0 0 1 12 8.2a4.1 4.1 0 0 1 7.1 2.7c0 4.8-7.1 9.2-7.1 9.2Z"/></svg></div><span>الافتقاد</span></div><div class="it " data-go="lyrics"><div class="bub"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" ><circle cx="7.4" cy="17.2" r="2.6"/><circle cx="17" cy="15.4" r="2.6"/><path d="M10 17.2V7.6l9.6-1.8v9.6"/></svg></div><span>الترانيم</span></div><div class="it " data-go="account"><div class="bub"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" ><circle cx="12" cy="8.2" r="3.6"/><path d="M4.8 20c0-3.7 3.2-6 7.2-6s7.2 2.3 7.2 6"/></svg></div><span>حسابي</span></div>
+</div></div><div class="homebar"></div><div class="veil"></div></section>
+<section class="screen" id="s-account" data-id="account">
+<div class="orb orb1"></div><div class="orb orb2"></div><div class="orb orb3"></div>
+<div class="sbar"><span>9:41</span><span class="sicons">
+  <svg width="17" height="11" viewBox="0 0 17 11" fill="currentColor"><rect x="0" y="7" width="3" height="4" rx="1.2"/><rect x="4.6" y="5" width="3" height="6" rx="1.2"/><rect x="9.2" y="2.6" width="3" height="8.4" rx="1.2"/><rect x="13.8" y="0" width="3" height="11" rx="1.2" opacity=".35"/></svg>
+  <svg width="16" height="11" viewBox="0 0 16 11" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><path d="M1.2 3.6a10 10 0 0 1 13.6 0"/><path d="M3.8 6.4a6.2 6.2 0 0 1 8.4 0"/><circle cx="8" cy="9.4" r=".9" fill="currentColor" stroke="none"/></svg>
+  <svg width="24" height="11" viewBox="0 0 24 11" fill="none"><rect x=".7" y=".7" width="19.6" height="9.6" rx="3" stroke="currentColor" stroke-opacity=".5" stroke-width="1.2"/><rect x="2.4" y="2.4" width="14" height="6.2" rx="1.8" fill="currentColor"/><path d="M22 4.2v2.6a2.2 2.2 0 0 0 0-2.6Z" fill="currentColor" fill-opacity=".5"/></svg>
+</span></div><div class="body">
+  <div class="col" style="align-items:center;margin-top:10px">
+    <div class="av" style="width:64px;height:64px;font-size:22px">م</div>
+    <div style="font-family:'Kufi';font-weight:600;font-size:16px;margin-top:12px">مينا منير</div>
+    <div style="font-size:11.5px;color:rgba(240,236,226,.45);margin-top:4px">mina.moneer@gmail.com</div>
+  </div>
+  <div class="glass" style="margin-top:16px;padding:6px 16px;border-radius:24px">
+    <div class="row between" style="padding:12px 0;">
+        <span style="font-size:11.5px;color:rgba(240,236,226,.45)">الكنيسة</span>
+        <span style="font-family:'Kufi';font-size:12.5px">الملاك ميخائيل</span></div><div class="row between" style="padding:12px 0;border-top:1px solid rgba(255,255,255,.06)">
+        <span style="font-size:11.5px;color:rgba(240,236,226,.45)">الخدمة</span>
+        <span style="font-family:'Kufi';font-size:12.5px">خدمة الشباب</span></div><div class="row between" style="padding:12px 0;border-top:1px solid rgba(255,255,255,.06)">
+        <span style="font-size:11.5px;color:rgba(240,236,226,.45)">مرحلتي</span>
+        <span style="font-family:'Kufi';font-size:12.5px">جامعي</span></div>
+  </div>
+  <div class="glass" style="margin-top:12px;padding:6px 16px;border-radius:24px">
+    <div class="row between" style="padding:12px 0">
+      <span style="font-family:'Kufi';font-size:12.5px">الإشعارات</span><div class="sw"><i></i></div></div>
+    <div class="row between" style="padding:12px 0;border-top:1px solid rgba(255,255,255,.06)">
+      <span style="font-family:'Kufi';font-size:12.5px">الوضع الليلي</span><div class="sw"><i></i></div></div>
+  </div>
+  <div class="eyebrow" style="margin:16px 2px 8px">عرض تجريبي</div>
+  <div class="col gap8">
+    <div class="lrow" data-go="priest" style="padding:12px 15px">
+        <div class="av av-soft" style="width:34px;height:34px;color:#f0c65a"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" ><rect x="4.2" y="4.2" width="6.8" height="6.8" rx="3.2"/><rect x="13" y="4.2" width="6.8" height="6.8" rx="3.2"/><rect x="4.2" y="13" width="6.8" height="6.8" rx="3.2"/><rect x="13" y="13" width="6.8" height="6.8" rx="3.2"/></svg></div>
+        <div class="grow" style="font-family:'Kufi';font-size:12.5px">مركز تحكم الكاهن</div>
+        <span style="color:rgba(240,198,90,.7);display:flex"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" ><path d="M14.5 6l-6 6 6 6"/></svg></span></div><div class="lrow" data-go="servants" style="padding:12px 15px">
+        <div class="av av-soft" style="width:34px;height:34px;color:#f0c65a"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" ><circle cx="10" cy="8.2" r="3.4"/><path d="M3.6 19.4c0-3.4 2.9-5.6 6.4-5.6 1.2 0 2.3.3 3.2.8"/><path d="M17.6 14.2v5M15.1 16.7h5"/></svg></div>
+        <div class="grow" style="font-family:'Kufi';font-size:12.5px">أمناء الخدمة</div>
+        <span style="color:rgba(240,198,90,.7);display:flex"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" ><path d="M14.5 6l-6 6 6 6"/></svg></span></div><div class="lrow" data-go="superadmin" style="padding:12px 15px">
+        <div class="av av-soft" style="width:34px;height:34px;color:#f0c65a"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" ><path d="M12 4.2l2.4 4.9 5.4.7-4 3.7 1 5.3-4.8-2.8-4.8 2.8 1-5.3-4-3.7 5.4-.7Z"/></svg></div>
+        <div class="grow" style="font-family:'Kufi';font-size:12.5px">لوحة السوبر أدمن</div>
+        <span style="color:rgba(240,198,90,.7);display:flex"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" ><path d="M14.5 6l-6 6 6 6"/></svg></span></div>
+  </div>
+  <div class="bnav">
+  <div class="it " data-go="home"><div class="bub"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" ><path d="M4.4 11.2L12 4.6l7.6 6.6V19a1.6 1.6 0 0 1-1.6 1.6H6a1.6 1.6 0 0 1-1.6-1.6v-7.8Z"/></svg></div><span>الرئيسية</span></div><div class="it " data-go="iftiqad"><div class="bub"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" ><path d="M12 20.1s-7.1-4.4-7.1-9.2A4.1 4.1 0 0 1 12 8.2a4.1 4.1 0 0 1 7.1 2.7c0 4.8-7.1 9.2-7.1 9.2Z"/></svg></div><span>الافتقاد</span></div><div class="it " data-go="lyrics"><div class="bub"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" ><circle cx="7.4" cy="17.2" r="2.6"/><circle cx="17" cy="15.4" r="2.6"/><path d="M10 17.2V7.6l9.6-1.8v9.6"/></svg></div><span>الترانيم</span></div><div class="it on" data-go="account"><div class="bub"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" ><circle cx="12" cy="8.2" r="3.6"/><path d="M4.8 20c0-3.7 3.2-6 7.2-6s7.2 2.3 7.2 6"/></svg></div><span>حسابي</span></div>
+</div></div><div class="homebar"></div><div class="veil"></div></section>
+</div>
+<div class="ghostbtn" id="restart">إعادة من البداية</div>
+<script>
+(function(){
+  var order = ["01-welcome","02-login","03-choice","04-create-church","05-service-code","06-age-stage","07-pending","08-member-home","lyrics","iftiqad","account","09-priest-dashboard","10-servants","11-super-admin"];
+  var els = {}, cur = null, stack = [];
+  order.forEach(function(id){ els[id] = document.getElementById('s-' + id); });
+  function show(id, dir){
+    if(!els[id] || id === cur) return;
+    var next = els[id], prev = cur ? els[cur] : null;
+    if(prev){
+      prev.style.transform = dir === 'back' ? 'translateX(-100%)' : 'translateX(100%)';
+      prev.style.opacity = '0';
+      prev.classList.remove('active');
+      setTimeout(function(){ if(!prev.classList.contains('active')) prev.style.transform = 'translateX(100%)'; }, 480);
+    }
+    next.style.transition = 'none';
+    next.style.transform = dir === 'back' ? 'translateX(100%)' : 'translateX(-100%)';
+    next.style.opacity = '0';
+    void next.offsetWidth;
+    next.style.transition = '';
+    next.classList.add('active');
+    next.style.transform = 'translateX(0)';
+    next.style.opacity = '1';
+    var b = next.querySelector('.body'); if(b) b.scrollTop = 0;
+    cur = id;
+    if(location.hash !== '#/' + id) history.pushState({id:id}, '', '#/' + id);
+  }
+  function go(id){
+    if(id === cur) return;
+    stack.push(cur);
+    show(id, 'fwd');
+  }
+  function back(){
+    var prev = stack.pop();
+    if(prev && els[prev]) show(prev, 'back');
+    else show('home' in els ? '08-member-home' : '01-welcome', 'back');
+  }
+  document.addEventListener('click', function(e){
+    var t = e.target.closest('[data-go]');
+    if(t){ go(t.getAttribute('data-go')); return; }
+    var b = e.target.closest('[data-back]');
+    if(b){ back(); }
+  });
+  document.getElementById('restart').addEventListener('click', function(){
+    stack = []; show('01-welcome', 'back');
+  });
+  window.addEventListener('popstate', function(){
+    var id = (location.hash || '').replace('#/', '');
+    if(els[id]) show(id, 'back');
+  });
+  var start = (location.hash || '').replace('#/', '');
+  show(els[start] ? start : '01-welcome', 'fwd');
+})();
+</script>
+</body>
+            </html>
