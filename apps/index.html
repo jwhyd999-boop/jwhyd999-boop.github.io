@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>برامج مفتوحة المصدر — تحميل APK</title>
+<meta name="description" content="ثمانية برامج أندرويد مفتوحة المصدر، تحميل رسمي مباشر من GitHub">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Kufi+Arabic:wght@700;800;900&family=Readex+Pro:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box;margin:0}
+body{font-family:'Readex Pro',system-ui,sans-serif;background:#f4f1ea;color:#1c1a16;line-height:1.8}
+header{background:#1c1a16;color:#f4f1ea;padding:56px 20px 44px}
+.wrap{max-width:980px;margin:auto;padding:0 20px}
+header .wrap{padding:0}
+h1{font-family:'Noto Kufi Arabic',sans-serif;font-weight:900;font-size:clamp(34px,7vw,58px);line-height:1.35}
+header p{color:#cfc8b8;max-width:640px;margin-top:10px;font-size:17px}
+main{padding:36px 0 60px}
+.app{display:grid;grid-template-columns:64px 1fr auto;gap:18px;align-items:center;background:#fffdf8;border:1px solid #e2dccb;border-radius:18px;padding:22px;margin-bottom:16px}
+.icon{width:64px;height:64px;border-radius:16px;background:#1c1a16;color:#f4c542;display:grid;place-items:center;font-family:'Noto Kufi Arabic';font-weight:900;font-size:28px}
+h2{font-family:'Noto Kufi Arabic';font-weight:800;font-size:24px;line-height:1.4}
+h2 span{color:#8a8171;font-size:15px;font-weight:700}
+.desc{color:#4d473c}
+.meta{color:#8a8171;font-size:14px;margin-top:4px}
+.actions{display:flex;flex-direction:column;gap:8px;min-width:170px}
+.btn{display:block;text-align:center;text-decoration:none;font-weight:700;border-radius:12px;padding:12px 18px}
+.dl{background:#14532d;color:#fff}
+.dl:active{background:#0e3d21}
+.src{border:1.5px solid #1c1a16;color:#1c1a16}
+.none{background:#ece6d8;color:#6b6455}
+footer{border-top:1px solid #e2dccb;padding:26px 20px 44px;color:#6b6455;font-size:14px}
+@media(max-width:640px){.app{grid-template-columns:52px 1fr}.icon{width:52px;height:52px;font-size:22px}.actions{grid-column:1/-1;flex-direction:row}.btn{flex:1}}
+</style>
+</head>
+<body>
+<header><div class="wrap">
+<h1>برامج مفتوحة المصدر</h1>
+<p>ثمانية برامج أندرويد مجانية من مطورين مستقلين. التحميل مباشر من صفحة الإصدار الرسمية لكل برنامج على GitHub — من غير وسطاء ومن غير نسخ معدلة.</p>
+</div></header>
+<main class="wrap" id="list"></main>
+<footer><div class="wrap">البرامج دي ملك أصحابها وتحت تراخيصها المفتوحة المذكورة عند كل برنامج. الصفحة دي مجرد فهرس للتحميل الرسمي. عند التثبيت قد يطلب أندرويد السماح بالتثبيت من المتصفح.</div></footer>
+<script>
+const apps=[
+{n:"Looper",ar:"مشغل موسيقى",d:"مشغل موسيقى أنيق: تشغيل بدون إنترنت، كلمات أغاني متزامنة، وثيمات ديناميكية تتغير مع الألبوم.",v:"لا يوجد إصدار رسمي",s:"—",lic:"غير مذكور في المستودع",repo:"https://github.com/Pankaj-Meharchandani/looper",dl:null,note:"مفيش APK جاهز — لازم يتبني من المصدر (Flutter)"},
+{n:"Overmorrow",ar:"الطقس",d:"طقس مفصل: توقعات بالساعة والأيام، رادار مطر، وجودة هواء، بتصميم Material هادي.",v:"v2.6.4",s:"33.6 MB",lic:"GPL-3.0",repo:"https://github.com/bmaroti9/Overmorrow",dl:"https://github.com/bmaroti9/Overmorrow/releases/download/v2.6.4/app-release.apk"},
+{n:"LightCraft",ar:"محرر صور",d:"محرر صور احترافي غير مدمر: تعديل إضاءة وألوان ومنحنيات، بمحرك Rust سريع. نسخة بيتا.",v:"v0.0.6-beta",s:"36.9 MB",lic:"Apache-2.0",repo:"https://github.com/artcraft-android/lightcraft-android",dl:"https://github.com/bearcraft-studios/lightcraft-android/releases/download/v0.0.6-beta/lightcraft-android-0.0.6-beta.apk"},
+{n:"FlowState",ar:"إنتاجية",d:"مهام وعادات وملاحظات في مكان واحد، أوفلاين بالكامل: من غير حسابات ولا إعلانات ولا تتبع.",v:"v3.6.0",s:"8.0 MB",lic:"Apache-2.0",repo:"https://github.com/Markel15/FlowState",dl:"https://github.com/Markel15/FlowState/releases/download/v.3.6.0/app-release.apk"},
+{n:"DashHub",ar:"لوحة تحكم",d:"حوّل موبايل أو تابلت قديم للوحة تحكم لكمبيوترك: اختصارات وودجت وتحكم في الموسيقى. ده تطبيق الموبايل المرافق، ويحتاج برنامج DashHub على الكمبيوتر.",v:"v0.5.7",s:"6.3 MB",lic:"MIT",repo:"https://github.com/alexistb2904/DashHub",dl:"https://github.com/alexistb2904/DashHub/releases/download/v0.5.7/DashHub-Companion.apk"},
+{n:"Trail Sense",ar:"أدوات برية",d:"رفيق المشي والتخييم أوفلاين: ملاحة وبوصلة وخرائط وتوقع طقس وأدوات فلكية، من غير إنترنت.",v:"8.3.1",s:"12.8 MB",lic:"MIT",repo:"https://github.com/kylecorry31/Trail-Sense",dl:"https://github.com/kylecorry31/Trail-Sense/releases/download/8.3.1/Trail-Sense-8.3.1-release.apk"},
+{n:"FocusBuddy",ar:"تركيز بومودورو",d:"مؤقت بومودورو مع حيوان أليف متحرك يكبر مع جلسات تركيزك، ومستويات ومكافآت يومية.",v:"v1.0.2",s:"179.9 MB",lic:"GPL-3.0",repo:"https://github.com/toprakpt1/focusbuddy",dl:"https://github.com/toprakpt1/Focusbuddy/releases/download/v1.0.2/FocusBuddy-v1.0.2.apk"},
+{n:"Paperize",ar:"خلفيات",d:"مدير خلفيات ذكي: يغير خلفية الشاشة الرئيسية والقفل تلقائيًا بجدول، مع تأثيرات Blur وتعتيم.",v:"v4.3.1",s:"5.1 MB",lic:"GPL-3.0",repo:"https://github.com/Anthonyy232/Paperize",dl:"https://github.com/Anthonyy232/Paperize/releases/download/v4.3.1/paperize-v4.3.1.apk"}
+];
+document.getElementById('list').innerHTML=apps.map(a=>`
+<article class="app">
+<div class="icon">${a.n[0]}</div>
+<div><h2>${a.n} <span>· ${a.ar}</span></h2>
+<p class="desc">${a.d}</p>
+<p class="meta">النسخة ${a.v} · الحجم ${a.s} · الترخيص ${a.lic}${a.note?' · '+a.note:''}</p></div>
+<div class="actions">
+${a.dl?`<a class="btn dl" href="${a.dl}">تحميل APK</a>`:`<span class="btn none">لا يوجد APK جاهز</span>`}
+<a class="btn src" href="${a.repo}" target="_blank" rel="noopener">المصدر على GitHub</a>
+</div></article>`).join('');
+</script>
+</body>
+</html>
