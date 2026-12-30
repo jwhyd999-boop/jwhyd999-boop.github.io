@@ -23,7 +23,7 @@ h2 span{color:#8a8171;font-size:15px;font-weight:700}
 .desc{color:#4d473c}
 .meta{color:#8a8171;font-size:14px;margin-top:4px}
 .actions{display:flex;flex-direction:column;gap:8px;min-width:170px}
-.btn{display:block;text-align:center;text-decoration:none;font-weight:700;border-radius:12px;padding:12px 18px}
+.btn{display:block;border:0;font:inherit;cursor:pointer;text-align:center;text-decoration:none;font-weight:700;border-radius:12px;padding:12px 18px}
 .dl{background:#14532d;color:#fff}
 .dl:active{background:#0e3d21}
 .src{border:1.5px solid #1c1a16;color:#1c1a16}
@@ -35,13 +35,13 @@ footer{border-top:1px solid #e2dccb;padding:26px 20px 44px;color:#6b6455;font-si
 <body>
 <header><div class="wrap">
 <h1>برامج مفتوحة المصدر</h1>
-<p>ثمانية برامج أندرويد مجانية من مطورين مستقلين. التحميل مباشر من صفحة الإصدار الرسمية لكل برنامج على GitHub — من غير وسطاء ومن غير نسخ معدلة.</p>
+<p>ثمانية برامج أندرويد مجانية من مطورين مستقلين. سبعة منها تحميل مباشر من صفحة الإصدار الرسمية على GitHub، وLooper مبني عندنا من مصدره الرسمي لأنه مفيش له إصدار جاهز.</p>
 </div></header>
 <main class="wrap" id="list"></main>
-<footer><div class="wrap">البرامج دي ملك أصحابها وتحت تراخيصها المفتوحة المذكورة عند كل برنامج. الصفحة دي مجرد فهرس للتحميل الرسمي. عند التثبيت قد يطلب أندرويد السماح بالتثبيت من المتصفح.</div></footer>
+<footer><div class="wrap">البرامج دي ملك أصحابها وتحت تراخيصها المفتوحة المذكورة عند كل برنامج. Looper وحده مبني عندنا من المصدر الرسمي وموقّع بمفتاح debug لعدم وجود مفتاح نشر من صاحبه. عند التثبيت قد يطلب أندرويد السماح بالتثبيت من المتصفح.</div></footer>
 <script>
 const apps=[
-{n:"Looper",ar:"مشغل موسيقى",d:"مشغل موسيقى أنيق: تشغيل بدون إنترنت، كلمات أغاني متزامنة، وثيمات ديناميكية تتغير مع الألبوم.",v:"لا يوجد إصدار رسمي",s:"—",lic:"غير مذكور في المستودع",repo:"https://github.com/Pankaj-Meharchandani/looper",dl:null,note:"مفيش APK جاهز — لازم يتبني من المصدر (Flutter)"},
+{n:"Looper",ar:"مشغل موسيقى",d:"مشغل موسيقى أنيق: تشغيل بدون إنترنت، كلمات أغاني متزامنة، وثيمات ديناميكية تتغير مع الألبوم.",v:"v2.2.0",s:"83.4 MB",lic:"GPL-3.0 (حسب README، بدون ملف ترخيص)",repo:"https://github.com/Pankaj-Meharchandani/looper",dl:"chunked",note:"مفيش إصدار رسمي — مبني عندنا من المصدر الرسمي، arm64"},
 {n:"Overmorrow",ar:"الطقس",d:"طقس مفصل: توقعات بالساعة والأيام، رادار مطر، وجودة هواء، بتصميم Material هادي.",v:"v2.6.4",s:"33.6 MB",lic:"GPL-3.0",repo:"https://github.com/bmaroti9/Overmorrow",dl:"https://github.com/bmaroti9/Overmorrow/releases/download/v2.6.4/app-release.apk"},
 {n:"LightCraft",ar:"محرر صور",d:"محرر صور احترافي غير مدمر: تعديل إضاءة وألوان ومنحنيات، بمحرك Rust سريع. نسخة بيتا.",v:"v0.0.6-beta",s:"36.9 MB",lic:"Apache-2.0",repo:"https://github.com/artcraft-android/lightcraft-android",dl:"https://github.com/bearcraft-studios/lightcraft-android/releases/download/v0.0.6-beta/lightcraft-android-0.0.6-beta.apk"},
 {n:"FlowState",ar:"إنتاجية",d:"مهام وعادات وملاحظات في مكان واحد، أوفلاين بالكامل: من غير حسابات ولا إعلانات ولا تتبع.",v:"v3.6.0",s:"8.0 MB",lic:"Apache-2.0",repo:"https://github.com/Markel15/FlowState",dl:"https://github.com/Markel15/FlowState/releases/download/v.3.6.0/app-release.apk"},
@@ -57,9 +57,34 @@ document.getElementById('list').innerHTML=apps.map(a=>`
 <p class="desc">${a.d}</p>
 <p class="meta">النسخة ${a.v} · الحجم ${a.s} · الترخيص ${a.lic}${a.note?' · '+a.note:''}</p></div>
 <div class="actions">
-${a.dl?`<a class="btn dl" href="${a.dl}">تحميل APK</a>`:`<span class="btn none">لا يوجد APK جاهز</span>`}
+${a.dl==='chunked'?`<button class="btn dl" id="looperBtn" onclick="downloadLooper(this)">تحميل APK</button>`:a.dl?`<a class="btn dl" href="${a.dl}">تحميل APK</a>`:`<span class="btn none">لا يوجد APK جاهز</span>`}
 <a class="btn src" href="${a.repo}" target="_blank" rel="noopener">المصدر على GitHub</a>
 </div></article>`).join('');
+async function downloadLooper(btn){
+  btn.disabled=true;
+  try{
+    const parts=[];
+    for(let i=0;i<30;i++){
+      btn.textContent='جاري التحميل '+(Math.round(i/30*100))+'%';
+      const r=await fetch('looper/part-'+String(i).padStart(2,'0')+'.txt');
+      if(!r.ok) throw new Error(r.status);
+      parts.push(await r.text());
+    }
+    btn.textContent='جاري التجهيز...';
+    const b64=parts.join('');
+    const bin=atob(b64);
+    const bytes=new Uint8Array(bin.length);
+    for(let i=0;i<bin.length;i++) bytes[i]=bin.charCodeAt(i);
+    const url=URL.createObjectURL(new Blob([bytes],{type:'application/vnd.android.package-archive'}));
+    const a=document.createElement('a');
+    a.href=url; a.download='Looper-2.2.0.apk'; a.click();
+    setTimeout(()=>URL.revokeObjectURL(url),60000);
+    btn.textContent='تحميل APK';
+  }catch(e){
+    btn.textContent='فشل التحميل — حاول تاني';
+  }
+  btn.disabled=false;
+}
 </script>
 </body>
 </html>
